@@ -2,6 +2,7 @@
 
 *AyushTech Innovate: National Open Ayurveda AI Challenge · Techfest IIT Bombay 2026-27*
 *Team ID TM-119BC428181 · Competition ID AYT-1955C356A7D7 · Apache-2.0*
+*Code: https://github.com/Pragati-1-7/pramana-ayur · Live demo: https://pramana-ayur.onrender.com*
 
 ## 1. Problem addressed
 
@@ -35,7 +36,7 @@ Eight-stage pipeline (`pramana/pipeline.py`), knowledge layer in versioned YAML,
 | Safety | YAML rule engine (pre/post gates, mode policy), drug-class matcher |
 | Interop | FHIR R4 Bundle (Composition, Patient, Condition, MedicationRequest, Provenance) |
 | App | FastAPI (+ zero-dependency fallback server), vanilla-JS PWA, EN/HI |
-| Ops | Docker / docker-compose (Ollama + app), GitHub Actions CI, Hugging Face Space |
+| Ops | Docker / docker-compose (Ollama + app), GitHub Actions CI, Render (live demo: https://pramana-ayur.onrender.com); Dockerfile ready for HF Spaces (llama.cpp) |
 
 **Dependencies for the core:** `pyyaml, numpy, fastapi, uvicorn`. Runs on any laptop CPU; designed for rural clinics.
 
