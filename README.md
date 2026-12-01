@@ -1,0 +1,2 @@
+# pramana-ayur
+AyushTech
