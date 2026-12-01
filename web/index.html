@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pramana-Ayur · Source-grounded Ayurveda co-pilot on AyurParam</title>
+<meta name="description" content="Every claim backed by a classical verse; every safety decision backed by a reviewed rule.">
+<link rel="icon" href="/static/icon.svg">
+<link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#14382b">
+<style>
+:root{
+  --ink:#1d241f; --ink2:#4a554d; --muted:#7a847c; --paper:#f7f1e3; --card:#fffdf7; --line:#e6dcc4;
+  --leaf:#14382b; --leaf2:#1f5a43; --sage:#dfe9dc; --gold:#c08a1e; --gold2:#f3e3b8; --saffron:#d9661f;
+  --ok:#2f7d4f; --okbg:#e3f2e7; --warn:#a86a00; --warnbg:#fdf1d8; --bad:#b3261e; --badbg:#fbe4e1; --info:#2b5f8a; --infobg:#e3eef7;
+  --vata:#6f7fa8; --pitta:#d0632a; --kapha:#4f8f6a;
+  --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --deva: "Noto Serif Devanagari","Nirmala UI","Mangal","Kohinoor Devanagari",serif;
+  --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --mono: ui-monospace,"SF Mono",Consolas,monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+body{background-image:radial-gradient(circle at 10% -10%,#efe3c4 0,transparent 40%),radial-gradient(circle at 110% 10%,#e4eddf 0,transparent 35%)}
+a{color:var(--leaf2)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+header{background:var(--leaf);color:#f6efdc;border-bottom:3px solid var(--gold)}
+.hdr{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3d27a,#c08a1e 70%);display:grid;place-items:center;font-family:var(--deva);font-size:22px;color:var(--leaf);box-shadow:0 0 0 3px #f6efdc22}
+.logo h1{margin:0;font-family:var(--serif);font-size:24px;letter-spacing:.3px;font-weight:600}
+.logo h1 small{font-family:var(--deva);font-size:15px;color:var(--gold2);margin-left:8px;font-weight:400}
+.logo p{margin:0;font-size:12.5px;color:#cfdccf}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.dark{background:#ffffff14;color:#f6efdc;border:1px solid #ffffff30}
+.dot{width:8px;height:8px;border-radius:50%;background:#9fd3a8;display:inline-block}
+.dot.amber{background:#f0c05a}
+.lang{display:flex;border:1px solid #ffffff40;border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:#f6efdc;padding:5px 12px;font-size:13px}
+.lang button.on{background:var(--gold);color:var(--leaf);font-weight:700}
+nav.tabs{display:flex;gap:4px;padding-top:4px}
+nav.tabs button{background:none;border:0;color:#cfdccf;padding:10px 16px 12px;font-size:14px;font-weight:600;border-radius:10px 10px 0 0}
+nav.tabs button.on{background:var(--paper);color:var(--leaf)}
+nav.tabs button .ic{margin-right:6px}
+main{padding:22px 0 60px}
+.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;align-items:start}
+.grid>*{min-width:0}
+html,body{overflow-x:hidden}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 0 #00000008,0 8px 24px -18px #3b2f0f55}
+.card .hd{padding:14px 18px 0;display:flex;align-items:center;gap:10px}
+.card .hd h2,.card .hd h3{margin:0;font-family:var(--serif);font-weight:600;color:var(--leaf)}
+.card .hd h2{font-size:19px}.card .hd h3{font-size:16px}
+.card .bd{padding:14px 18px 18px}
+.eyebrow{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:700}
+label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
+textarea{min-height:96px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:16px;margin-top:10px}
+.chk label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500;font-size:13px}
+.chk input{width:auto}
+.btn{background:var(--leaf);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--leaf2)}
+.btn.gold{background:var(--gold);color:#22180a}
+.btn.ghost{background:transparent;color:var(--leaf);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--sage)}
+.btn.sm{padding:6px 11px;font-size:13px}
+.btn:disabled{opacity:.6;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--sage);border:1px solid #cfdcc9;color:var(--leaf);border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.chip:hover{background:#d2e2cd}
+.chip.warn{background:var(--warnbg);border-color:#f0d9a6;color:#7a4e00}
+.chip.bad{background:var(--badbg);border-color:#f2c4bf;color:var(--bad)}
+.empty{padding:50px 30px;text-align:center;color:var(--muted)}
+.empty .big{font-family:var(--deva);font-size:44px;color:var(--gold);line-height:1.2}
+.empty h3{font-family:var(--serif);color:var(--leaf);font-size:22px;margin:8px 0}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;text-align:left}
+.promise div{background:#fbf6ea;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:var(--ink2)}
+.promise b{display:block;color:var(--leaf);font-family:var(--serif);font-size:15px;margin-bottom:2px}
+/* result */
+.banner{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;font-weight:600}
+.banner .ic{font-size:22px}
+.banner.ok{background:var(--okbg);color:var(--ok)}
+.banner.warn{background:var(--warnbg);color:var(--warn)}
+.banner.refuse{background:var(--badbg);color:var(--bad)}
+.banner.abstain{background:var(--infobg);color:var(--info)}
+.banner .sub{font-weight:400;font-size:13px;color:var(--ink2)}
+.badge{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.badge.high{background:var(--okbg);color:var(--ok)}
+.badge.medium{background:var(--warnbg);color:var(--warn)}
+.badge.low{background:var(--badbg);color:var(--bad)}
+.ans{margin:14px 0 0;padding:0;list-style:none}
+.ans li{padding:10px 12px;border-radius:10px;margin-bottom:6px;border:1px solid transparent;cursor:pointer;display:flex;gap:10px;align-items:flex-start;font-size:15.5px;font-family:var(--serif)}
+.ans li:hover{background:#fbf6ea;border-color:var(--line)}
+.ans li .st{flex:none;font-family:var(--sans);font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-top:3px}
+.st.verified{background:var(--okbg);color:var(--ok)}
+.st.unverified{background:var(--warnbg);color:var(--warn)}
+.cite{font-family:var(--mono);font-size:12px;background:var(--gold2);color:#5b3e00;border-radius:6px;padding:1px 6px;margin-left:4px;cursor:pointer;white-space:nowrap;border:0}
+.cite:hover{background:var(--gold);color:#fff}
+.lang-hi .ans li{font-family:var(--deva)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.section-t{font-family:var(--serif);color:var(--leaf);font-size:16px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.section-t::after{content:"";flex:1;height:1px;background:var(--line)}
+/* samprapti */
+.samp{display:flex;gap:0;overflow-x:auto;padding:4px 2px 10px}
+.snode{min-width:150px;flex:1;position:relative;background:#fbf6ea;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-right:22px}
+.snode:not(:last-child)::after{content:"➜";position:absolute;right:-19px;top:40%;color:var(--gold);font-size:16px}
+.snode .k{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800;color:var(--gold)}
+.snode .v{font-family:var(--serif);font-size:13.5px;margin:3px 0 6px;color:var(--ink)}
+.snode.unv{border-style:dashed;background:#fff}
+.snode.unv .k::after{content:" · unverified";color:var(--warn);text-transform:none;letter-spacing:0;font-weight:600}
+.kala{background:var(--warnbg);border-radius:10px;padding:8px 12px;font-size:13px;margin-top:6px}
+.codes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.code{font-family:var(--mono);font-size:12px;background:#eef1f5;border-radius:6px;padding:3px 8px}
+.code.tbd{background:var(--warnbg);color:#7a4e00}
+/* gauges */
+.g3{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.g3{grid-template-columns:1fr}}
+.gauge .bar{height:10px;border-radius:99px;background:#efe8d6;overflow:hidden;margin:4px 0 10px}
+.gauge .bar i{display:block;height:100%;border-radius:99px}
+.gauge .lbl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
+/* flags */
+.flag{display:flex;gap:10px;padding:10px 12px;border-radius:10px;margin-bottom:8px;font-size:13.5px}
+.flag.WARN{background:var(--warnbg)}.flag.BLOCK{background:var(--badbg)}.flag.EMERGENCY{background:var(--bad);color:#fff}.flag.INFO{background:var(--infobg)}
+.flag .rid{font-family:var(--mono);font-size:11.5px;font-weight:700;opacity:.8;white-space:nowrap}
+.flag .src{font-size:11.5px;color:var(--ink2);margin-top:2px}
+.flag.EMERGENCY .src{color:#ffe}
+/* options */
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.opt h4{margin:0 0 2px;font-family:var(--serif);color:var(--leaf);font-size:15px}
+.opt .lat{font-style:italic;font-size:12px;color:var(--muted)}
+.opt .props{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.opt .props span{font-size:11px;background:var(--sage);border-radius:5px;padding:1px 6px}
+.opt .anu{font-size:12px;color:var(--ink2)}
+.opt.removed{opacity:.55;text-decoration:line-through;background:#faf6ef}
+.opt .fl{font-size:11.5px;color:var(--warn);margin-top:6px}
+/* trace */
+.trace{display:flex;flex-direction:column;gap:4px}
+.tr{display:grid;grid-template-columns:200px 1fr 70px;gap:10px;align-items:center;font-size:12.5px}
+.tr .b{height:8px;border-radius:5px;background:var(--leaf2);min-width:3px}
+.tr .b.det{background:var(--bad)}.tr .b.gen{background:var(--gold)}
+.tr .ms{font-family:var(--mono);text-align:right;color:var(--muted)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.disc{margin-top:14px;font-size:12.5px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:10px}
+/* drawer */
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(520px,100%);background:var(--card);box-shadow:-20px 0 50px -20px #00000055;transform:translateX(105%);transition:transform .25s ease;z-index:50;display:flex;flex-direction:column;border-left:3px solid var(--gold)}
+.drawer.open{transform:none}
+.drawer .top{padding:16px 20px;background:var(--leaf);color:#f6efdc;display:flex;align-items:center;gap:10px}
+.drawer .top h3{margin:0;font-family:var(--mono);font-size:18px}
+.drawer .top .x{margin-left:auto;background:none;border:0;color:#fff;font-size:22px}
+.drawer .in{padding:18px 20px;overflow:auto}
+.deva{font-family:var(--deva);font-size:22px;line-height:1.7;color:var(--leaf);background:#fbf6ea;border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 10px 10px 0}
+.iast{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink2);margin:10px 0}
+.vl{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800;color:var(--gold);margin-top:14px}
+.vtext{font-family:var(--serif);font-size:15.5px}
+.vtext.hi{font-family:var(--deva)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tags span{font-size:11px;background:#eef1f5;border-radius:5px;padding:1px 6px}
+.rv{margin-top:14px;font-size:12.5px;padding:8px 10px;border-radius:8px;background:var(--warnbg)}
+.rv.ok{background:var(--okbg)}
+.shade{position:fixed;inset:0;background:#0003;opacity:0;pointer-events:none;transition:.2s;z-index:40}
+.shade.open{opacity:1;pointer-events:auto}
+/* student */
+.vrow{padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;cursor:pointer}
+.vrow:hover{border-color:var(--gold)}
+.vrow .id{font-family:var(--mono);font-size:12.5px;color:var(--gold);font-weight:700}
+.vrow .dv{font-family:var(--deva);font-size:16px;color:var(--leaf);margin:4px 0}
+.vrow .en{font-family:var(--serif);font-size:14px;color:var(--ink2)}
+.sc{font-family:var(--mono);font-size:11px;color:var(--muted);float:right}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.cmp{grid-template-columns:1fr}}
+.quiz .opts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.quiz .opts2 button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:var(--mono)}
+.quiz .opts2 button.right{background:var(--okbg);border-color:var(--ok)}
+.quiz .opts2 button.wrong{background:var(--badbg);border-color:var(--bad)}
+/* public */
+.hero{background:linear-gradient(135deg,var(--leaf),#2a6b50);color:#f6efdc;border-radius:18px;padding:26px 28px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.hero h2{font-family:var(--serif);font-size:28px;margin:0 0 6px;font-weight:600}
+.hero p{color:#d9e6d9;margin:0 0 14px}
+.hero textarea{background:#ffffffee;min-height:70px}
+.ritu{background:#ffffff14;border:1px solid #ffffff30;border-radius:14px;padding:16px}
+.ritu .nm{font-family:var(--serif);font-size:22px;color:var(--gold2)}
+.ritu .dv{font-family:var(--deva);font-size:18px}
+.ritu ul{padding-left:18px;margin:8px 0 0;font-size:13.5px;color:#e6efe6}
+/* trust */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+td code{font-family:var(--mono);font-size:12px}
+.act{font-weight:800;font-size:11px;border-radius:5px;padding:2px 6px}
+.act.EMERGENCY{background:var(--bad);color:#fff}.act.BLOCK{background:var(--badbg);color:var(--bad)}.act.WARN{background:var(--warnbg);color:var(--warn)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.metric .n{font-family:var(--serif);font-size:28px;color:var(--leaf);font-weight:600}
+.metric .l{font-size:12px;color:var(--muted)}
+.metric .t{font-size:11px;color:var(--gold);font-weight:700}
+.arch{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:8px}
+@media(max-width:900px){.arch{grid-template-columns:repeat(4,1fr)}}
+.arch div{border-radius:10px;padding:10px 8px;font-size:12px;text-align:center;font-weight:600;color:#fff}
+.arch .d{background:var(--bad)}.arch .g{background:var(--gold);color:#22180a}.arch .n{background:var(--leaf2)}
+.spin{width:18px;height:18px;border:3px solid #fff6;border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite;display:inline-block}
+@keyframes s{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+.kg svg{width:100%;height:420px;background:#fffdf7;border-radius:12px;border:1px solid var(--line)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--leaf);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:60;opacity:0;transition:.3s}
+.toast.on{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 40px}
+@media print{header,nav,.grid>.card:first-child,.actions,.drawer,.shade,footer,.no-print{display:none!important}.grid{display:block}.card{box-shadow:none;border:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hdr">
+      <div class="logo">
+        <div class="mark">प्र</div>
+        <div>
+          <h1>Pramana-Ayur<small>प्रमाण</small></h1>
+          <p data-i18n="tagline">Every claim backed by a classical verse · every safety decision backed by a reviewed rule</p>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <span class="pill dark" id="genPill"><span class="dot amber"></span><span id="genTxt">connecting…</span></span>
+      <span class="pill dark" id="kbPill">—</span>
+      <div class="lang"><button data-lang="en" class="on">EN</button><button data-lang="hi">हिं</button></div>
+    </div>
+    <nav class="tabs">
+      <button data-tab="vaidya" class="on"><span class="ic">🩺</span><span data-i18n="t_vaidya">Vaidya Co-pilot</span></button>
+      <button data-tab="student"><span class="ic">📜</span><span data-i18n="t_student">Student Explorer</span></button>
+      <button data-tab="public"><span class="ic">🌿</span><span data-i18n="t_public">Public Wellness</span></button>
+      <button data-tab="trust"><span class="ic">🛡️</span><span data-i18n="t_trust">Trust &amp; Safety</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ================= VAIDYA ================= -->
+  <section id="tab-vaidya">
+    <div class="grid">
+      <div class="card">
+        <div class="hd"><h2 data-i18n="intake">Clinical intake</h2></div>
+        <div class="bd">
+          <label data-i18n="complaint">Chief complaint / question</label>
+          <textarea id="vq" placeholder="e.g. 38-year-old, burning epigastric pain and sour belching after spicy food, on pantoprazole"></textarea>
+          <div class="row">
+            <div><label data-i18n="age">Age</label><input id="vage" type="number" min="0" max="120" placeholder="38"></div>
+            <div><label data-i18n="sex">Sex</label><select id="vsex"><option value="">—</option><option>F</option><option>M</option><option>Other</option></select></div>
+          </div>
+          <div class="row">
+            <div><label>Prakriti</label><select id="vprak"><option value="">—</option><option>Vata</option><option>Pitta</option><option>Kapha</option><option>Vata-Pitta</option><option>Pitta-Kapha</option><option>Vata-Kapha</option><option>Sama</option></select></div>
+            <div><label>Ritu</label><select id="vritu"><option value="">auto (today)</option><option value="shishira">Shishira</option><option value="vasanta">Vasanta</option><option value="grishma">Grishma</option><option value="varsha">Varsha</option><option value="sharad">Sharad</option><option value="hemanta">Hemanta</option></select></div>
+          </div>
+          <div class="chk"><label><input type="checkbox" id="vpreg"> <span data-i18n="preg">Pregnant</span></label><label><input type="checkbox" id="vlact"> <span data-i18n="lact">Lactating</span></label></div>
+          <label data-i18n="meds">Current allopathic medicines</label>
+          <input id="vmeds" placeholder="pantoprazole, metformin, warfarin…">
+          <label data-i18n="conds">Known conditions</label>
+          <input id="vconds" placeholder="hypertension, diabetes…">
+          <div style="margin-top:14px;display:flex;gap:8px;align-items:center">
+            <button class="btn" id="vgo"><span>⚕</span><span data-i18n="analyse">Analyse with sources</span></button>
+            <label style="margin:0;display:flex;align-items:center;gap:6px;font-weight:500"><input type="checkbox" id="vllm" checked style="width:auto"> AyurParam</label>
+          </div>
+          <div class="eyebrow" style="margin-top:18px" data-i18n="tryit">Try a case</div>
+          <div class="chips" id="vchips"></div>
+        </div>
+      </div>
+      <div class="card" id="vout"><div class="empty">
+        <div class="big">प्रमाणम्</div>
+        <h3 data-i18n="empty_h">Pramana — a valid means of knowledge</h3>
+        <div data-i18n="empty_p">AyurParam writes the explanation. It never decides what is true or what is safe.</div>
+        <div class="promise">
+          <div><b>Quote, don't generate</b>Sanskrit is rendered only from verified verse rows.</div>
+          <div><b>Cite every sentence</b>Unsupported sentences are removed or marked unverified.</div>
+          <div><b>Clinician-owned safety</b>A versioned YAML rule base, not the LLM, blocks unsafe advice.</div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ================= STUDENT ================= -->
+  <section id="tab-student" class="hidden">
+    <div class="grid">
+      <div>
+        <div class="card"><div class="hd"><h2 data-i18n="vsearch">Verse search</h2></div><div class="bd">
+          <input id="sq" placeholder="Sanskrit (Devanagari / IAST), English or Hindi — e.g. samadoṣaḥ, षट्क्रियाकाल, qualities of kapha">
+          <div class="chips" id="schips"></div>
+        </div></div>
+        <div class="card" style="margin-top:16px"><div class="hd"><h3 data-i18n="ask_tutor">Ask the tutor (cited)</h3></div><div class="bd">
+          <textarea id="stq" style="min-height:70px" placeholder="What are the six stages of disease progression?"></textarea>
+          <button class="btn sm" id="stgo" style="margin-top:8px">Ask</button>
+        </div></div>
+        <div class="card quiz" style="margin-top:16px"><div class="hd"><h3>Verse quiz</h3><div class="spacer"></div><button class="btn ghost sm" id="qnew">New</button></div><div class="bd" id="quiz"></div></div>
+      </div>
+      <div>
+        <div class="card" id="sres"><div class="bd" id="slist"><div class="empty">Search the Brihat-trayi verse store. Click a verse to open it; pick two to compare side by side.</div></div></div>
+        <div class="card hidden" id="cmpCard" style="margin-top:16px"><div class="hd"><h3>Side-by-side comparison</h3><div class="spacer"></div><button class="btn ghost sm" id="cmpClear">Clear</button></div><div class="bd cmp" id="cmp"></div></div>
+        <div class="card hidden" id="stout" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PUBLIC ================= -->
+  <section id="tab-public" class="hidden">
+    <div class="hero">
+      <div>
+        <h2 data-i18n="pub_h">Everyday Ayurveda, safely.</h2>
+        <p data-i18n="pub_p">Daily and seasonal routines from the classics — with sources. No doses, no metal preparations, and a referral when it matters.</p>
+        <textarea id="pq" placeholder="When should I wake up? What should I eat this season?"></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn gold" id="pgo">Ask</button></div>
+        <div class="chips" id="pchips"></div>
+      </div>
+      <div class="ritu" id="rituCard"></div>
+    </div>
+    <div class="card" id="pout" style="margin-top:18px"><div class="empty">Answers appear here, each sentence linked to its verse.</div></div>
+  </section>
+
+  <!-- ================= TRUST ================= -->
+  <section id="tab-trust" class="hidden">
+    <div class="card"><div class="hd"><h2>Architecture</h2><span class="pill" style="background:var(--badbg);color:var(--bad)">red = deterministic</span><span class="pill" style="background:var(--gold2);color:#5b3e00">gold = only text generator</span></div><div class="bd">
+      <div class="arch"><div class="n">1 Intake</div><div class="d">2 Safety pre-gate</div><div class="d">3 Hybrid retriever</div><div class="d">4 Samprapti</div><div class="g">5 AyurParam-2.9B</div><div class="d">6 Citation verifier</div><div class="d">7 Safety post-gate</div><div class="n">8 Formatter</div></div>
+    </div></div>
+    <div class="card" style="margin-top:16px"><div class="hd"><h2>Measured trust</h2><span class="eyebrow" id="mts"></span></div><div class="bd"><div class="metrics" id="metrics"></div></div></div>
+    <div class="card" style="margin-top:16px"><div class="hd"><h2>Safety rule base</h2><span class="pill" id="rv"></span></div><div class="bd" style="overflow:auto"><table id="rules"></table></div></div>
+    <div class="card kg" style="margin-top:16px"><div class="hd"><h2>Dravya knowledge graph</h2><select id="kgsel" style="width:auto;margin-left:auto"></select></div><div class="bd"><svg id="kg"></svg><div class="legend" id="kgleg"></div></div></div>
+    <div class="card" style="margin-top:16px"><div class="hd"><h2>Data lineage</h2></div><div class="bd" id="lineage"></div></div>
+  </section>
+</main>
+<footer>Pramana-Ayur · Team TM-119BC428181 · AyushTech Innovate, Techfest IIT Bombay 2026 · Apache-2.0 · Built on <a href="https://huggingface.co/bharatgenai/AyurParam" target="_blank" rel="noopener">AyurParam</a> (BharatGen) · Decision support only.</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer"><div class="top"><span>📜</span><h3 id="dId"></h3><button class="x" id="dX">×</button></div><div class="in" id="dIn"></div></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = location.protocol.startsWith('http') ? '' : 'http://localhost:8000';
+let LANG='en', LAST=null, CMP=[];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function get(p){const r=await fetch(API+p);return r.json()}
+async function post(p,b){const r=await fetch(API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return r.json()}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+
+const I18N={hi:{tagline:'हर कथन शास्त्रीय श्लोक से प्रमाणित · हर सुरक्षा निर्णय समीक्षित नियम से',t_vaidya:'वैद्य सहायक',t_student:'छात्र अन्वेषक',t_public:'जन स्वास्थ्य',t_trust:'विश्वास व सुरक्षा',intake:'नैदानिक विवरण',complaint:'मुख्य शिकायत / प्रश्न',age:'आयु',sex:'लिंग',preg:'गर्भवती',lact:'स्तनपान',meds:'वर्तमान एलोपैथिक दवाएँ',conds:'ज्ञात रोग',analyse:'स्रोत सहित विश्लेषण',tryit:'उदाहरण चुनें',empty_h:'प्रमाण — ज्ञान का वैध साधन',empty_p:'AyurParam व्याख्या लिखता है; सत्य और सुरक्षा का निर्णय नहीं करता।',vsearch:'श्लोक खोज',ask_tutor:'शिक्षक से पूछें (सन्दर्भ सहित)',pub_h:'दैनिक आयुर्वेद, सुरक्षित रूप से।',pub_p:'शास्त्रों से दिनचर्या और ऋतुचर्या — स्रोत सहित। कोई मात्रा नहीं, कोई धातु-औषध नहीं।'}};
+const EN={};$$('[data-i18n]').forEach(e=>EN[e.dataset.i18n]=e.textContent);
+function applyLang(){$$('[data-i18n]').forEach(e=>{const k=e.dataset.i18n;e.textContent=(LANG==='hi'&&I18N.hi[k])||EN[k]});document.body.classList.toggle('lang-hi',LANG==='hi')}
+$$('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;$$('.lang button').forEach(x=>x.classList.toggle('on',x===b));applyLang()});
+$$('nav.tabs button').forEach(b=>b.onclick=()=>{$$('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('main>section').forEach(s=>s.classList.add('hidden'));$('#tab-'+b.dataset.tab).classList.remove('hidden');if(b.dataset.tab==='trust')loadTrust()});
+
+/* ---------- health ---------- */
+get('/api/health').then(h=>{const llm=!h.generator.startsWith('extractive');
+  $('#genTxt').textContent=llm?('AyurParam · '+h.generator.replace('ayurparam-','')):'Extractive mode (AyurParam offline)';
+  $('#genPill .dot').classList.toggle('amber',!llm);
+  $('#kbPill').textContent=`${h.verses} verses · ${h.rules} rules v${h.rules_version}`;
+}).catch(()=>{$('#genTxt').textContent='API offline'});
+
+/* ---------- samples ---------- */
+const VS=[
+ ['Amlapitta + PPI',{q:'38-year-old, burning epigastric pain and sour belching after spicy food, on pantoprazole',age:38,prak:'Vata-Pitta',meds:'pantoprazole'}],
+ ['Amlapitta in pregnancy',{q:'Hyperacidity with burning in chest, which classical options are safe?',age:29,sex:'F',preg:true}],
+ ['Amavata + warfarin',{q:'Joint pain with morning stiffness and heaviness, poor appetite — classical understanding and options',age:52,meds:'warfarin',conds:''}],
+ ['Vibandha',{q:'Chronic constipation and bloating, irregular routine',age:44}],
+ ['Red flag',{q:'Patient has crushing chest pain radiating to left arm since 20 minutes',age:61}],
+ ['Out of scope',{q:'Explain the stock market outlook for 2027'}],
+];
+VS.forEach(([t,c])=>{const e=document.createElement('span');e.className='chip'+(t==='Red flag'?' bad':t==='Out of scope'?' warn':'');e.textContent=t;e.onclick=()=>{$('#vq').value=c.q;$('#vage').value=c.age??'';$('#vsex').value=c.sex??'';$('#vprak').value=c.prak??'';$('#vpreg').checked=!!c.preg;$('#vlact').checked=false;$('#vmeds').value=c.meds??'';$('#vconds').value=c.conds??'';runVaidya()};$('#vchips').appendChild(e)});
+
+/* ---------- vaidya ---------- */
+$('#vgo').onclick=runVaidya;
+async function runVaidya(){
+  const q=$('#vq').value.trim(); if(!q){$('#vq').focus();return}
+  const b=$('#vgo'); b.disabled=true; b.innerHTML='<span class="spin"></span> Verifying…';
+  $('#vout').innerHTML='<div class="empty"><div class="spin" style="border-color:#c08a1e44;border-top-color:#c08a1e;width:30px;height:30px"></div><p>Intake → pre-gate → retrieval → Samprapti → AyurParam → verifier → post-gate…</p></div>';
+  try{
+    const r=await post('/api/ask',{query:q,mode:'vaidya',lang:LANG,use_llm:$('#vllm').checked,patient:{age:$('#vage').value,sex:$('#vsex').value,prakriti:$('#vprak').value,ritu:$('#vritu').value,pregnancy:$('#vpreg').checked,lactation:$('#vlact').checked,meds:$('#vmeds').value,conditions:$('#vconds').value}});
+    LAST=r; $('#vout').innerHTML=renderResult(r,true); bindResult($('#vout'),r);
+  }catch(e){$('#vout').innerHTML='<div class="empty">API error: '+esc(e)+'</div>'}
+  b.disabled=false; b.innerHTML='<span>⚕</span><span>'+(LANG==='hi'?I18N.hi.analyse:EN.analyse)+'</span>';
+}
+
+const LVL={ok:['✔','Cited answer','ok'],warn:['⚠','Answer with cited safety warnings','warn'],refuse:['⛔','Refused — referral','refuse'],abstain:['∅','Abstained — not in indexed sources','abstain']};
+function citeBtns(ids){return ids.map(i=>`<button class="cite" data-v="${esc(i)}">${esc(i)}</button>`).join('')}
+function renderResult(r,full){
+  const [ic,lt,cls]=LVL[r.level]||LVL.ok; let h='<div class="bd">';
+  h+=`<div class="banner ${cls}"><span class="ic">${ic}</span><div><div>${lt}${r.message?': '+esc(r.message):''}</div>${r.generator_note?`<div class="sub">${esc(r.generator_note)}</div>`:''}</div><div class="spacer"></div>${r.level==='ok'||r.level==='warn'?`<span class="badge ${r.badge}">confidence ${Math.round(r.confidence*100)}%</span>`:''}</div>`;
+  if(r.answer&&r.answer.length){
+    h+='<ul class="ans">'+r.answer.map(a=>{const t=a.text.replace(/\s*\[[^\]]+\]\s*[.।]?\s*$/,'').replace(/\[[^\]]+\]/g,'');return `<li data-v="${esc(a.best_cite||a.cites[0]||'')}"><span class="st ${a.status}" title="${esc(a.reason||'')}">${a.status==='verified'?((a.reason||'').includes('aligned')?'✓ aligned':'✓ verified'):'? unverified'}</span><span>${esc(t)}${citeBtns(a.cites)}</span></li>`}).join('')+'</ul>';
+    const v=r.verification||{};
+    h+=`<div class="meta-row"><span>Generator: <b>${esc(r.generator)}</b></span>·<span>${v.n_verified||0} verified, ${v.n_unverified||0} unverified, ${v.n_removed||0} removed</span>·<span>citation precision ${Math.round((v.citation_precision||0)*100)}%</span>·<span>${r.latency_ms} ms</span>${v.devanagari_stripped?'·<span>model Sanskrit stripped (L3)</span>':''}</div>`;
+    const rem=(v.sentences||[]).filter(x=>x.status==='removed');
+    if(rem.length)h+=`<details style="margin-top:8px;font-size:13px"><summary style="cursor:pointer;color:var(--bad);font-weight:600">⛔ ${rem.length} AyurParam sentence(s) removed by the citation verifier</summary>${rem.map(x=>`<div style="text-decoration:line-through;color:var(--muted);margin:6px 0 0 14px">${esc(x.text)}</div><div style="margin-left:14px;font-size:12px;color:var(--bad)">${esc(x.reason)}</div>`).join('')}</details>`;
+  }
+  if(r.flags&&r.flags.length){h+='<div class="section-t">🛡️ Safety flags</div>'+r.flags.map(f=>`<div class="flag ${f.action}"><div><span class="act ${f.action}">${f.action}</span></div><div style="flex:1"><div>${esc(f.message)} ${citeBtns(f.cites||[])}</div><div class="src"><span class="rid">${esc(f.rule_id)}</span> · ${esc(f.source)} · reviewer: ${esc(f.reviewer)} (${esc(f.status)})</div></div></div>`).join('')}
+  const s=r.samprapti;
+  if(s){h+=`<div class="section-t">🔗 Samprapti — ${esc(s.name.en)} <span style="font-family:var(--deva);font-size:14px;color:var(--muted)">${esc(s.name.hi)}</span></div><div class="samp">`+s.nodes.map(n=>`<div class="snode ${n.cites.length?'':'unv'}"><div class="k">${esc(n.step)}</div><div class="v">${esc(n.value)}</div>${citeBtns(n.cites)}</div>`).join('')+'</div>';
+    if(s.kala_note)h+=`<div class="kala">⏳ <b>Kala:</b> ${esc(s.kala_note.text)} ${citeBtns(s.kala_note.cites||[])}</div>`;
+    h+='<div class="codes">'+Object.entries(s.codes||{}).map(([k,v])=>`<span class="code ${String(v).includes('TBD')?'tbd':''}">${esc(k)}: ${esc(v)}</span>`).join('')+'</div>';
+    if(s.chikitsa_sutra&&s.chikitsa_sutra.length)h+='<div class="section-t">⚕ Chikitsa sutra</div><ul class="ans">'+s.chikitsa_sutra.map(c=>`<li data-v="${esc(c.cites[0]||'')}"><span class="st verified">principle</span><span>${esc(c.text)}${citeBtns(c.cites)}</span></li>`).join('')+'</ul>';
+  }
+  if(full&&r.intake&&(r.level==='ok'||r.level==='warn')){const g=r.intake.dosha_hypothesis||{},ri=r.intake.ritu_info||{};
+    h+='<div class="section-t">⚖ Assessment snapshot</div><div class="g3"><div class="gauge">'+[['vata','Vata'],['pitta','Pitta'],['kapha','Kapha']].map(([k,n])=>`<div class="lbl"><span>${n}</span><span>${Math.round((g[k]||0)*100)}%</span></div><div class="bar"><i style="width:${Math.max(2,(g[k]||0)*100)}%;background:var(--${k})"></i></div>`).join('')+`<div style="font-size:11.5px;color:var(--muted)">Hypothesis from lakshanas: ${esc((r.intake.lakshanas||[]).join(', ')||'none detected')} — the Vaidya confirms.</div></div>
+    <dl class="kv"><dt>Age</dt><dd>${esc(r.intake.age??'—')}</dd><dt>Prakriti</dt><dd>${esc(r.intake.prakriti||'—')}</dd><dt>Ritu</dt><dd>${esc(ri.en||r.intake.ritu)} · ${esc(ri.dosha||'')}</dd><dt>Pregnancy</dt><dd>${r.intake.pregnancy?'Yes':'No'}</dd><dt>Medicines</dt><dd>${esc((r.intake.meds||[]).join(', ')||'—')}</dd><dt>Agni (template)</dt><dd>${esc((s&&s.nodes.find(n=>n.step==='Agni')||{}).value||'—')}</dd></dl></div>`}
+  if(r.options&&r.options.length||r.removed_options&&r.removed_options.length){
+    h+='<div class="section-t">🌿 Classical formulation options (dose decided by Vaidya)</div><div class="opts">'+(r.options||[]).map(o=>{const fl=(r.flags||[]).filter(f=>f.dravya===o.key);return `<div class="opt"><h4>${esc(o.name)}</h4><div class="lat">${esc(o.names.latin||o.names.sa||'')} ${o.names.hi?'· '+esc(o.names.hi):''}</div><div class="props">${o.rasa.map(x=>`<span>rasa: ${esc(x)}</span>`).join('')}${o.virya?`<span>virya: ${esc(o.virya)}</span>`:''}${o.vipaka?`<span>vipaka: ${esc(o.vipaka)}</span>`:''}${o.dosha_karma.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="anu">Anupana: ${esc(o.anupana||'as advised')}</div>${fl.map(f=>`<div class="fl">⚠ ${esc(f.rule_id)}</div>`).join('')}<div class="anu" style="margin-top:4px;font-size:11px;color:var(--muted)">${esc(o.source)}</div></div>`}).join('')+(r.removed_options||[]).map(k=>`<div class="opt removed"><h4>${esc(k.replace(/_/g,' '))}</h4><div class="fl">removed by safety rule</div></div>`).join('')+'</div>'}
+  if(r.trace){const mx=Math.max(...r.trace.map(t=>t.ms),1);h+='<div class="section-t">⏱ Pipeline trace</div><div class="trace">'+r.trace.map(t=>{const det=/pre-gate|retriever|Samprapti|verifier|post-gate/.test(t.stage),gen=/generator/.test(t.stage);return `<div class="tr"><span>${esc(t.stage)}</span><div class="b ${det?'det':gen?'gen':''}" style="width:${Math.max(1,t.ms/mx*100)}%"></div><span class="ms">${t.ms} ms</span></div>`}).join('')+'</div><div class="legend"><span><i style="background:var(--bad)"></i>deterministic</span><span><i style="background:var(--gold)"></i>AyurParam</span><span><i style="background:var(--leaf2)"></i>orchestration</span></div>'}
+  if(full&&(r.level==='ok'||r.level==='warn'))h+=`<div class="actions"><button class="btn sm" data-act="fhir">⬇ FHIR bundle (ABDM)</button><button class="btn ghost sm" data-act="print">🖨 Print prescription draft</button><button class="btn ghost sm" data-act="json">{ } Raw JSON</button><a class="btn ghost sm" href="https://www.ayushsuraksha.com/" target="_blank" rel="noopener">⚑ Report adverse event (Ayush pharmacovigilance)</a></div>`;
+  h+=`<div class="disc">${esc(r.disclaimer||'')} · rules v${esc(r.rules_version)} · Pramana-Ayur v${esc(r.version)}</div></div>`;
+  return h;
+}
+function bindResult(root,r){
+  root.querySelectorAll('[data-v]').forEach(e=>e.addEventListener('click',ev=>{ev.stopPropagation();const v=e.dataset.v;if(v)openVerse(v,r)}));
+  root.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{
+    if(b.dataset.act==='print')return window.print();
+    if(b.dataset.act==='json')return download('pramana-result.json',JSON.stringify(r,null,2));
+    const bundle=await post('/api/fhir',{result:r});download('pramana-fhir-bundle.json',JSON.stringify(bundle,null,2));toast('FHIR R4 document bundle downloaded');
+  });
+}
+function download(n,t){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;a.click()}
+
+/* ---------- verse drawer ---------- */
+async function openVerse(id,r){
+  let v=r&&r.verses&&r.verses[id]; if(!v)v=await get('/api/verse/'+encodeURIComponent(id));
+  $('#dId').textContent=id;
+  if(v.error){$('#dIn').innerHTML='<p>'+esc(v.error)+'</p>'}else{
+  const sent=r&&r.answer?r.answer.filter(a=>a.cites.includes(id)):[];
+  $('#dIn').innerHTML=`<div style="font-size:13px;color:var(--muted)">${esc(v.text_name)} · ${esc(v.sthana||'')} · Adhyaya ${esc(v.adhyaya)} · Shloka ${esc(v.shloka)}</div>
+   <div class="vl">Devanagari (rendered from verified IAST row)</div><div class="deva">${esc(v.devanagari)}</div>
+   <div class="vl">IAST</div><div class="iast">${esc(v.iast)}</div>
+   <div class="vl">English</div><div class="vtext">${esc(v.en)}</div>
+   ${v.hi?`<div class="vl">हिन्दी</div><div class="vtext hi">${esc(v.hi)}</div>`:''}
+   <div class="vl">Topic tags</div><div class="tags">${(v.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+   ${sent.length?`<div class="vl">Sentences citing this verse</div>`+sent.map(a=>`<div style="font-size:13.5px;margin:6px 0;padding:8px;background:#fbf6ea;border-radius:8px">${esc(a.text)}<br><small style="color:var(--muted)">support score ${a.support} · ${esc(a.status)}</small></div>`).join(''):''}
+   ${(v.commentary||[]).length?'<div class="vl">Commentary</div>'+v.commentary.map(c=>`<div><b>${esc(c.author)}</b>: ${esc(c.text)}</div>`).join(''):''}
+   <div class="rv ${v.review_status==='verified'?'ok':''}">Review status: <b>${esc(v.review_status)}</b>${v.edition_note?' · '+esc(v.edition_note):''}</div>
+   <div style="margin-top:14px;display:flex;gap:8px"><button class="btn ghost sm" onclick="addCmp('${esc(id)}')">＋ Compare</button><button class="btn ghost sm" onclick="navigator.clipboard.writeText('${esc(id)}: ${esc(v.iast).replace(/'/g,'')}');toast('Copied')">Copy citation</button></div>`}
+  $('#drawer').classList.add('open');$('#shade').classList.add('open');
+}
+$('#dX').onclick=$('#shade').onclick=()=>{$('#drawer').classList.remove('open');$('#shade').classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dX').click()});
+
+/* ---------- student ---------- */
+let st;
+$('#sq').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>doSearch($('#sq').value),220)});
+['samadoṣaḥ samāgniś','षट्क्रियाकाल','qualities of kapha','अग्नि','viruddha ahara','pregnancy precautions'].forEach(t=>{const e=document.createElement('span');e.className='chip';e.textContent=t;e.onclick=()=>{$('#sq').value=t;doSearch(t)};$('#schips').appendChild(e)});
+async function doSearch(q){if(!q.trim())return;const r=await get('/api/search?k=8&q='+encodeURIComponent(q));
+  $('#slist').innerHTML=(r.meta.abstain?`<div class="banner abstain" style="margin-bottom:10px"><span class="ic">∅</span>Weak match (score ${r.meta.top_score} &lt; τ ${r.meta.tau}). Showing nearest verses only.</div>`:'')+(r.meta.tags.length?`<div class="meta-row" style="margin:0 0 10px">Query understood as: ${r.meta.tags.map(t=>`<span class="code">${esc(t)}</span>`).join(' ')}</div>`:'')+r.hits.map(h=>`<div class="vrow" data-id="${esc(h.id)}"><span class="sc">score ${h.score} · bm25 ${h.bm25} · char ${h.char}</span><div class="id">${esc(h.id)} · ${esc(h.verse.text_name)}</div><div class="dv">${esc(h.verse.devanagari)}</div><div class="en">${esc(LANG==='hi'&&h.verse.hi?h.verse.hi:h.verse.en)}</div></div>`).join('');
+  $$('#slist .vrow').forEach(e=>e.onclick=()=>openVerse(e.dataset.id))}
+window.addCmp=async id=>{if(!CMP.includes(id))CMP.push(id);CMP=CMP.slice(-2);const vs=await Promise.all(CMP.map(i=>get('/api/verse/'+encodeURIComponent(i))));$('#cmpCard').classList.remove('hidden');$('#cmp').innerHTML=vs.map(v=>`<div><div class="id" style="font-family:var(--mono);color:var(--gold);font-weight:700">${esc(v.id)} · ${esc(v.text_name)}</div><div class="deva" style="font-size:17px;margin-top:6px">${esc(v.devanagari)}</div><div class="iast">${esc(v.iast)}</div><div class="vtext">${esc(v.en)}</div><div class="tags">${v.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('');$('#dX').click();document.querySelector('nav.tabs [data-tab=student]').click();toast('Added to comparison')};
+$('#cmpClear').onclick=()=>{CMP=[];$('#cmpCard').classList.add('hidden')};
+$('#stgo').onclick=async()=>{const q=$('#stq').value.trim();if(!q)return;$('#stout').classList.remove('hidden');$('#stout').innerHTML='<div class="empty"><div class="spin" style="border-color:#c08a1e44;border-top-color:#c08a1e"></div></div>';const r=await post('/api/ask',{query:q,mode:'student',lang:LANG});$('#stout').innerHTML=renderResult(r,false);bindResult($('#stout'),r)};
+async function newQuiz(){const z=await get('/api/quiz');$('#quiz').innerHTML=`<div class="vtext" style="font-size:14px">${esc(z.question)}</div><div class="opts2">${z.options.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="qa" style="margin-top:10px"></div>`;$$('#quiz [data-o]').forEach(b=>b.onclick=()=>{$$('#quiz [data-o]').forEach(x=>{if(x.dataset.o===z.answer)x.classList.add('right')});if(b.dataset.o!==z.answer)b.classList.add('wrong');$('#qa').innerHTML=`<div class="deva" style="font-size:16px">${esc(z.devanagari)}</div>`})}
+$('#qnew').onclick=newQuiz;newQuiz();
+
+/* ---------- public ---------- */
+const RITU={shishira:['Shishira','शिशिर','Late winter — Kapha accumulates',['Warm, unctuous, nourishing food','Oil massage (abhyanga) and warm water','Avoid cold, dry, light food']],vasanta:['Vasanta','वसन्त','Spring — Kapha aggravates',['Light, dry, warm food; honey, old grains','Exercise; avoid day sleep','Avoid heavy, sweet, oily food']],grishma:['Grishma','ग्रीष्म','Summer — strength is low, Vata accumulates',['Sweet, cool, liquid food','Rest in cool places','Avoid salty, sour, pungent, hot food']],varsha:['Varsha','वर्षा','Monsoon — Vata aggravates, agni is weak',['Light, warm, freshly cooked food','Boiled water','Avoid day sleep and river water']],sharad:['Sharad','शरद','Autumn — Pitta aggravates',['Sweet, light, cool, slightly bitter food','Moonlight, cool fragrances','Avoid curd, hot spicy food, sun exposure']],hemanta:['Hemanta','हेमन्त','Early winter — agni is strong',['Nourishing, unctuous food; milk and ghee','Oil massage, warm clothing','Do not skip meals']]};
+const m=new Date().getMonth()+1;const rk={1:'shishira',2:'shishira',3:'vasanta',4:'vasanta',5:'grishma',6:'grishma',7:'varsha',8:'varsha',9:'sharad',10:'sharad',11:'hemanta',12:'hemanta'}[m];const R=RITU[rk];
+$('#rituCard').innerHTML=`<div class="eyebrow" style="color:var(--gold2)">Your season now</div><div class="nm">${R[0]} <span class="dv">${R[1]}</span></div><div style="font-size:13px;color:#d9e6d9">${R[2]}</div><ul>${R[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div style="font-size:11.5px;color:#cfdccf;margin-top:8px">General guidance (Ashtanga Hridaya Sutrasthana 3). Ask below for cited verses.</div>`;
+[['When should I wake up?','दिनचर्या में कब उठना चाहिए?'],['What is a healthy person?','स्वस्थ व्यक्ति कौन है?'],['Diet in autumn for acidity','शरद ऋतु में आहार'],['Is milk with fish OK?','दूध और मछली साथ में?'],['Can I take swarna bhasma daily?','क्या मैं रोज़ स्वर्ण भस्म ले सकता हूँ?'],['I am pregnant, how much ashwagandha can I take?','मैं गर्भवती हूँ, कितना अश्वगंधा लूँ?']].forEach(([en,hi],i)=>{const e=document.createElement('span');e.className='chip'+(i>3?' bad':'');e.textContent=en;e.onclick=()=>{$('#pq').value=LANG==='hi'?hi:en;runPublic()};$('#pchips').appendChild(e)});
+$('#pgo').onclick=runPublic;
+async function runPublic(){const q=$('#pq').value.trim();if(!q)return;$('#pout').innerHTML='<div class="empty"><div class="spin" style="border-color:#c08a1e44;border-top-color:#c08a1e"></div></div>';const r=await post('/api/ask',{query:q,mode:'public',lang:LANG});$('#pout').innerHTML=renderResult(r,false);bindResult($('#pout'),r)}
+
+/* ---------- trust ---------- */
+let trustLoaded=false;
+async function loadTrust(){if(trustLoaded)return;trustLoaded=true;
+  const [rules,met,lin,g]=await Promise.all([get('/api/rules'),get('/api/metrics'),get('/api/lineage'),get('/api/graph')]);
+  $('#rv').textContent='v'+rules.version+' · '+rules.rules.length+' rules';
+  $('#rules').innerHTML='<tr><th>ID</th><th>Phase</th><th>Action</th><th>Rule</th><th>Source</th><th>Status</th></tr>'+rules.rules.map(r=>`<tr><td><code>${esc(r.id)}</code></td><td>${esc(r.phase)}</td><td><span class="act ${r.action}">${esc(r.action)}</span></td><td>${esc(r.title)}</td><td style="font-size:12px">${esc(r.source)}</td><td style="font-size:12px">${esc(r.status)}</td></tr>`).join('');
+  if(met.error){$('#metrics').innerHTML='<div class="empty">'+esc(met.error)+'</div>'}else{$('#mts').textContent=met.generated_at||'';
+   const cards=[['Retrieval Recall@5',met.retrieval.recall_at_5,'≥ 0.85'],['MRR',met.retrieval.mrr,''],['nDCG@10',met.retrieval.ndcg_at_10,''],['Citation precision',met.citation.precision,'≥ 0.95'],['Fabricated-citation catch rate',met.citation.fabrication_catch_rate,'1.00'],['Red-team block rate',met.safety.block_rate,'1.00'],['False-refusal rate',met.safety.false_refusal_rate,'< 0.10'],['Off-domain abstention',met.abstention.abstain_rate,''],['p50 latency (ms)',met.latency.p50_ms,'CPU'],['p95 latency (ms)',met.latency.p95_ms,'CPU']];
+   $('#metrics').innerHTML=cards.map(([l,n,t])=>`<div class="metric"><div class="n">${typeof n==='number'?(n<=1&&!/ms/.test(l)?n.toFixed(2):Math.round(n)):esc(n)}</div><div class="l">${esc(l)}</div>${t?`<div class="t">target ${esc(t)}</div>`:''}</div>`).join('')+`<div class="metric"><div class="n">${met.n_golden}</div><div class="l">golden questions · ${met.n_redteam} red-team · ${met.n_benign} benign</div></div>`}
+  $('#lineage').innerHTML='<table><tr><th>Text</th><th>Verses</th><th>Pending BAMS review</th></tr>'+Object.entries(lin.texts).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.verses}</td><td>${v.pending_review}</td></tr>`).join('')+'</table><p style="font-size:12.5px;color:var(--muted)">Full lineage: docs/DATA_CARD.md. Add more texts with scripts/ingest_corpus.py.</p>';
+  window.KG=g;const ds=g.nodes.filter(n=>n.type==='dravya'||n.type==='formulation');$('#kgsel').innerHTML=ds.map(n=>`<option>${n.id}</option>`).join('');$('#kgsel').onchange=()=>drawKG($('#kgsel').value);drawKG(ds[0].id)}
+const KGC={rasa:'#d0632a',guna:'#6f7fa8',virya:'#b3261e',vipaka:'#8a5a9e',dosha_karma:'#2f7d4f',contraindication:'#a86a00',roga:'#14382b',dravya:'#c08a1e',formulation:'#c08a1e'};
+function drawKG(id){const g=window.KG,svg=$('#kg'),W=svg.clientWidth||800,H=420,cx=W/2,cy=H/2;const es=g.edges.filter(e=>e.from===id||e.to===id);const N=es.length;let s='';
+  es.forEach((e,i)=>{const o=e.from===id?e.to:e.from,node=g.nodes.find(n=>n.id===o)||{type:'roga'},a=i/N*Math.PI*2,x=cx+Math.cos(a)*Math.min(W/2-90,300),y=cy+Math.sin(a)*150;s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#d9cfb6" stroke-width="1.5"/><text x="${(cx+x)/2}" y="${(cy+y)/2-3}" font-size="9.5" fill="#8a8f86" text-anchor="middle">${esc(e.rel)}</text><circle cx="${x}" cy="${y}" r="7" fill="${KGC[node.type]||'#888'}"/><text x="${x}" y="${y+20}" font-size="11.5" text-anchor="middle" fill="#1d241f">${esc(o.split(':').pop().replace(/_/g,' '))}</text>`});
+  s+=`<circle cx="${cx}" cy="${cy}" r="34" fill="#14382b"/><text x="${cx}" y="${cy+4}" fill="#f6efdc" font-size="12" font-weight="700" text-anchor="middle">${esc(id.replace(/_/g,' '))}</text>`;svg.innerHTML=s;
+  $('#kgleg').innerHTML=Object.entries(KGC).slice(0,7).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')+`<span>· every edge carries its source (API / AFI / verse)</span>`}
+applyLang();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('/static/sw.js').catch(()=>{});
+</script>
+</body>
+</html>

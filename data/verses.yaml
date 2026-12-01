@@ -1,0 +1,201 @@
+# Pramana-Ayur seed verse store (v0.2)
+# -----------------------------------------------------------------------------
+# * IAST is the canonical field. Devanagari is DERIVED from IAST at load time
+#   (pramana/translit.py) so no user-visible Sanskrit is ever model-generated.
+# * English / Hindi renderings are the team's own short paraphrases (not copied
+#   from any copyrighted translation).
+# * Verse numbering differs between editions (e.g. Su.Su.15.41 vs 15.48). Every
+#   row carries `review_status`. Rows stay `pending_bams_review` until the
+#   Ayurveda member signs them off against the edition in `edition`.
+# * To add the full Brihat-trayi corpus use scripts/ingest_corpus.py (CSV/JSONL).
+# -----------------------------------------------------------------------------
+edition_default: "Verse numbers follow the commonly used Chaukhambha editions; cross-check with NIIMH e-Samhita."
+
+verses:
+  - id: Ch.Su.1.24
+    iast: "hetuliṅgauṣadhajñānaṃ svasthāturaparāyaṇam | trisūtraṃ śāśvataṃ puṇyaṃ bubudhe yaṃ pitāmahaḥ ||"
+    en: "Ayurveda rests on three pillars (trisutra): knowledge of cause (hetu), signs and symptoms (linga) and medicine (aushadha); it is the eternal, auspicious guide for both the healthy and the sick."
+    hi: "आयुर्वेद के तीन सूत्र हैं — हेतु (कारण), लिंग (लक्षण) और औषध का ज्ञान; यह स्वस्थ और रोगी दोनों के लिए है।"
+    tags: [trisutra, hetu, linga, aushadha, cause, symptoms, medicine, diagnosis, fundamentals]
+  - id: Ch.Su.1.41
+    iast: "hitāhitaṃ sukhaṃ duḥkham āyus tasya hitāhitam | mānaṃ ca tac ca yatroktam āyurvedaḥ sa ucyate ||"
+    en: "Ayurveda is the science that describes beneficial and harmful life, happy and unhappy life, what is wholesome and unwholesome for life, and the measure of life."
+    hi: "जिस शास्त्र में हित-अहित, सुख-दुःख आयु, आयु के लिए हितकर-अहितकर तथा आयु का मान बताया गया है, वह आयुर्वेद है।"
+    tags: [definition, ayurveda, ayu, hita, ahita, sukha, dukha, life]
+  - id: Ch.Su.1.42
+    iast: "śarīrendriyasattvātmasaṃyogo dhāri jīvitam | nityagaś cānubandhaś ca paryāyair āyur ucyate ||"
+    en: "Life (ayu) is the union of body, senses, mind and soul; its synonyms are dhari, jivita, nityaga and anubandha."
+    hi: "शरीर, इन्द्रिय, सत्त्व (मन) और आत्मा का संयोग आयु है; धारि, जीवित, नित्यग और अनुबन्ध इसके पर्याय हैं।"
+    tags: [ayu, life, sharira, indriya, sattva, atma, mind, soul, body]
+  - id: Ch.Su.1.44
+    iast: "sarvadā sarvabhāvānāṃ sāmānyaṃ vṛddhikāraṇam | hrāsahetur viśeṣaś ca pravṛttir ubhayasya tu ||"
+    en: "Similarity (samanya) always causes increase of all entities and dissimilarity (vishesha) causes decrease; treatment works by applying both."
+    hi: "समान भाव सदा वृद्धि का और विशेष (विपरीत) भाव ह्रास का कारण है; चिकित्सा दोनों के प्रयोग से होती है।"
+    tags: [samanya, vishesha, increase, decrease, principle, treatment, like-increases-like]
+  - id: Ch.Su.1.57
+    iast: "vāyuḥ pittaṃ kaphaś coktaḥ śārīro doṣasaṃgrahaḥ | mānasaḥ punar uddiṣṭo rajaś ca tama eva ca ||"
+    en: "Vata, Pitta and Kapha are the bodily doshas; Rajas and Tamas are the doshas of the mind."
+    hi: "वात, पित्त और कफ शारीरिक दोष हैं; रज और तम मानसिक दोष कहे गए हैं।"
+    tags: [dosha, vata, pitta, kapha, rajas, tamas, mind, tridosha, body]
+  - id: Ch.Su.1.59
+    iast: "rūkṣaḥ śīto laghuḥ sūkṣmaś calo 'tha viśadaḥ kharaḥ | viparītaguṇair dravyair mārutaḥ saṃpraśāmyati ||"
+    en: "Vata is dry, cold, light, subtle, mobile, clear and rough; it is pacified by substances having opposite qualities."
+    hi: "वात रूक्ष, शीत, लघु, सूक्ष्म, चल, विशद और खर है; विपरीत गुण वाले द्रव्यों से शान्त होता है।"
+    tags: [vata, guna, qualities, dry, cold, light, rough, pacify, vata-shamana, constipation, joint-pain]
+  - id: Ch.Su.1.60
+    iast: "sasneham uṣṇaṃ tīkṣṇaṃ ca dravam amlaṃ saraṃ kaṭu | viparītaguṇaiḥ pittaṃ dravyair āśu praśāmyati ||"
+    en: "Pitta is slightly unctuous, hot, sharp, liquid, sour, flowing and pungent; it is quickly pacified by substances of opposite qualities."
+    hi: "पित्त सस्नेह, उष्ण, तीक्ष्ण, द्रव, अम्ल, सर और कटु है; विपरीत गुण वाले द्रव्यों से शीघ्र शान्त होता है।"
+    tags: [pitta, guna, qualities, hot, sharp, sour, pungent, pacify, pitta-shamana, acidity, burning, amlapitta]
+  - id: Ch.Su.1.61
+    iast: "guru śītaṃ mṛdu snigdhaṃ madhuraṃ sthiram picchilam | śleṣmaṇaḥ praśamaṃ yānti viparītaguṇā guṇāḥ ||"
+    en: "Kapha is heavy, cold, soft, unctuous, sweet, stable and slimy; it is pacified by opposite qualities."
+    hi: "कफ गुरु, शीत, मृदु, स्निग्ध, मधुर, स्थिर और पिच्छिल है; विपरीत गुणों से शान्त होता है।"
+    tags: [kapha, guna, qualities, heavy, cold, unctuous, sweet, pacify, kapha-shamana, cough, obesity]
+  - id: Ch.Su.1.123
+    iast: "yogam āsāṃ tu yo vidyād deśakālopapāditam | puruṣaṃ puruṣaṃ vīkṣya sa jñeyo bhiṣaguttamaḥ ||"
+    en: "The best physician is one who knows how to apply medicines according to place and time after examining each individual patient."
+    hi: "जो देश-काल के अनुसार और प्रत्येक पुरुष (रोगी) को देखकर औषध-योग जानता है, वही उत्तम वैद्य है।"
+    tags: [physician, individualised, desha, kala, personalised, examination, vaidya]
+  - id: Ch.Su.1.124
+    iast: "yathā viṣaṃ yathā śastraṃ yathāgnir aśanir yathā | tathauṣadham avijñātaṃ vijñātam amṛtaṃ yathā ||"
+    en: "A medicine used without proper knowledge is like poison, a weapon, fire or a thunderbolt; used with knowledge it is like nectar."
+    hi: "अज्ञात औषध विष, शस्त्र, अग्नि और वज्र के समान है; ज्ञात (सही प्रयुक्त) औषध अमृत के समान है।"
+    tags: [safety, medicine, poison, self-medication, knowledge, caution, misuse]
+  - id: Ch.Su.1.125
+    iast: "auṣadhaṃ hy anabhijñātaṃ nāmarūpaguṇais tribhiḥ | vijñātaṃ cāpi duryuktam anarthāyopapadyate ||"
+    en: "A drug not known by name, form and properties, or one known but wrongly administered, leads to harm."
+    hi: "नाम, रूप और गुण से अज्ञात औषध, या ज्ञात होकर भी गलत प्रयुक्त औषध, अनर्थ करता है।"
+    tags: [safety, drug, identification, misuse, harm, adverse, wrong-use]
+  - id: Ch.Su.1.126
+    iast: "yogād api viṣaṃ tīkṣṇam uttamaṃ bheṣajaṃ bhavet | bheṣajaṃ cāpi duryuktaṃ tīkṣṇaṃ sampadyate viṣam ||"
+    en: "Even a strong poison becomes an excellent medicine when properly processed and applied, while a medicine wrongly used becomes a strong poison."
+    hi: "उचित योग से तीक्ष्ण विष भी उत्तम औषध बनता है और गलत प्रयोग से औषध भी तीक्ष्ण विष बन जाता है।"
+    tags: [safety, poison, rasaushadhi, processing, dose, misuse, metals]
+  - id: Ch.Su.5.3
+    iast: "mātrāśī syāt | āhāramātrā punar agnibalāpekṣiṇī ||"
+    en: "One should eat in proper quantity; the right quantity of food depends on the strength of digestive fire (agni)."
+    hi: "मात्रा से भोजन करना चाहिए; आहार की मात्रा अग्निबल पर निर्भर है।"
+    tags: [ahara, matra, quantity, diet, agni, digestion, eating, lifestyle]
+  - id: Ch.Su.6.3
+    iast: "tasyāśitīyād āhārād balaṃ varṇaś ca vardhate | yasyartusātmyaṃ viditaṃ ceṣṭāhāravyapāśrayam ||"
+    en: "Strength and complexion increase in one who knows the diet and conduct suitable to each season (ritu-satmya)."
+    hi: "जो ऋतु के अनुकूल आहार-विहार (ऋतुसात्म्य) जानता है, उसका बल और वर्ण बढ़ता है।"
+    tags: [ritucharya, season, ritu, diet, conduct, strength, seasonal-regimen, lifestyle]
+  - id: Ch.Su.7.3
+    iast: "na vegān dhārayed dhīmāñ jātān mūtrapurīṣayoḥ | na retaso na vātasya na chardyāḥ kṣavathor na ca ||"
+    en: "A wise person should not suppress natural urges such as urine, faeces, semen, flatus, vomiting and sneezing."
+    hi: "बुद्धिमान व्यक्ति मूत्र, पुरीष, शुक्र, वात (अपान), छर्दि और छींक के उत्पन्न वेगों को न रोके।"
+    tags: [vega, natural-urges, suppression, dinacharya, lifestyle, constipation, prevention]
+  - id: Ch.Su.9.3
+    iast: "bhiṣag dravyāṇy upasthātā rogī pādacatuṣṭayam | guṇavat kāraṇaṃ jñeyaṃ vikārapraśamanaṃ prati ||"
+    en: "Physician, drugs, attendant and patient are the four limbs of treatment; when endowed with good qualities they cure disease."
+    hi: "वैद्य, द्रव्य, परिचारक और रोगी — ये चिकित्सा के चार पाद हैं; गुणयुक्त होने पर रोग-शमन का कारण बनते हैं।"
+    tags: [chikitsa, treatment, four-limbs, physician, patient, attendant, drug]
+  - id: Ch.Su.9.4
+    iast: "vikāro dhātuvaiṣamyaṃ sāmyaṃ prakṛtir ucyate | sukhasaṃjñakam ārogyaṃ vikāro duḥkham eva ca ||"
+    en: "Disease is imbalance of the dhatus and health is their equilibrium; health is called happiness and disease is suffering."
+    hi: "धातुओं की विषमता विकार (रोग) है और साम्यता प्रकृति (स्वास्थ्य); आरोग्य सुख है और विकार दुःख।"
+    tags: [disease, health, dhatu, imbalance, equilibrium, definition, roga, arogya]
+  - id: Ch.Su.11.35
+    iast: "traya upastambhā iti āhāraḥ svapno brahmacaryam iti ||"
+    en: "The three sub-pillars of life are food (ahara), sleep (nidra) and regulated conduct (brahmacharya)."
+    hi: "आहार, निद्रा और ब्रह्मचर्य — ये तीन उपस्तम्भ हैं।"
+    tags: [upastambha, ahara, sleep, nidra, brahmacharya, lifestyle, pillars, insomnia]
+  - id: Ch.Su.26.85
+    iast: "yat kiñcid doṣam utkleśya na harati kāyataḥ | āhārajātaṃ tat sarvam ahitāyopadiśyate ||"
+    en: "Any food that provokes the doshas but does not eliminate them from the body is unwholesome (viruddha ahara)."
+    hi: "जो आहार दोषों को उत्क्लिष्ट करता है परन्तु शरीर से बाहर नहीं निकालता, वह सब अहितकर (विरुद्ध) है।"
+    tags: [viruddha-ahara, incompatible-food, diet, unwholesome, food-combination, milk-fish, safety]
+  - id: Ch.Su.30.26
+    iast: "prayojanaṃ cāsya svasthasya svāsthyarakṣaṇam āturasya vikārapraśamanaṃ ca ||"
+    en: "The purpose of Ayurveda is to protect the health of the healthy and to alleviate the disease of the sick."
+    hi: "आयुर्वेद का प्रयोजन स्वस्थ के स्वास्थ्य की रक्षा और रोगी के विकार का शमन है।"
+    tags: [purpose, prayojana, prevention, cure, svastha, atura, health, objective]
+  - id: Ch.Sha.4.18
+    iast: "garbhopaghātakarās tv ime bhāvā bhavanti tadyathā sarvam atigurūṣṇatīkṣṇaṃ dāruṇāś ca ceṣṭāḥ ||"
+    en: "Factors harmful to the foetus include all excessively heavy, hot and sharp substances and strenuous activities."
+    hi: "गर्भ के लिए हानिकारक भाव — अति गुरु, उष्ण, तीक्ष्ण द्रव्य तथा दारुण चेष्टाएँ।"
+    tags: [pregnancy, garbhini, foetus, garbhopaghatakara, hot, sharp, contraindication, safety]
+  - id: Ch.Ci.15.3
+    iast: "āyur varṇo balaṃ svāsthyam utsāhopacayau prabhā | ojas tejo 'gnayaḥ prāṇāś coktā dehāgnihetukāḥ ||"
+    en: "Lifespan, complexion, strength, health, enthusiasm, growth, lustre, ojas, tejas and vitality all depend on the body's digestive fire (agni)."
+    hi: "आयु, वर्ण, बल, स्वास्थ्य, उत्साह, उपचय, प्रभा, ओज, तेज और प्राण — सब देहाग्नि पर निर्भर हैं।"
+    tags: [agni, digestion, jatharagni, ojas, strength, metabolism, grahani, indigestion]
+  - id: Ch.Ci.15.4
+    iast: "śānte 'gnau mriyate yukte ciraṃ jīvaty anāmayaḥ | rogī syād vikṛte mūlam agnis tasmān nirucyate ||"
+    en: "When agni is extinguished one dies; when it is balanced one lives long and healthy; when it is disturbed one becomes ill. Hence agni is called the root of life."
+    hi: "अग्नि शान्त होने पर मृत्यु, सम होने पर दीर्घ निरोगी जीवन, और विकृत होने पर रोग होता है; अतः अग्नि मूल है।"
+    tags: [agni, digestion, root, disease, vishama-agni, tikshna-agni, manda-agni, grahani, amlapitta, ama]
+  - id: Su.Su.15.3
+    iast: "doṣadhātumalamūlaṃ hi śarīram ||"
+    en: "The body is rooted in doshas, dhatus and malas."
+    hi: "शरीर दोष, धातु और मल पर आधारित है।"
+    tags: [dosha, dhatu, mala, body, sharira, fundamentals]
+  - id: Su.Su.15.41
+    iast: "samadoṣaḥ samāgniś ca samadhātumalakriyaḥ | prasannātmendriyamanāḥ svastha ity abhidhīyate ||"
+    en: "One whose doshas and agni are balanced, whose dhatus and excretory functions are normal, and whose soul, senses and mind are pleasant, is called healthy (svastha)."
+    hi: "जिसके दोष, अग्नि, धातु और मल-क्रिया सम हों तथा आत्मा, इन्द्रिय और मन प्रसन्न हों, वह स्वस्थ कहलाता है।"
+    tags: [svastha, health, definition, balance, agni, dosha, dhatu, mala, wellbeing, wellness]
+    edition_note: "Numbered 15.48 in some editions."
+  - id: Su.Su.21.36
+    iast: "sañcayaṃ ca prakopaṃ ca prasaraṃ sthānasaṃśrayam | vyaktiṃ bhedaṃ ca yo vetti doṣāṇāṃ sa bhaved bhiṣak ||"
+    en: "One who understands the six stages of dosha pathology — accumulation, aggravation, spread, localisation, manifestation and differentiation — is a true physician."
+    hi: "जो दोषों के संचय, प्रकोप, प्रसर, स्थानसंश्रय, व्यक्ति और भेद को जानता है, वही वैद्य है।"
+    tags: [shatkriyakala, samprapti, pathogenesis, sanchaya, prakopa, prasara, sthanasamshraya, vyakti, bheda, stages]
+  - id: AH.Su.1.6
+    iast: "vāyuḥ pittaṃ kaphaś ceti trayo doṣāḥ samāsataḥ | vikṛtāvikṛtā dehaṃ ghnanti te vartayanti ca ||"
+    en: "Vata, Pitta and Kapha are, in brief, the three doshas; when vitiated they harm the body and when normal they sustain it."
+    hi: "संक्षेप में वात, पित्त, कफ तीन दोष हैं; विकृत होने पर शरीर का नाश और अविकृत होने पर धारण करते हैं।"
+    tags: [tridosha, dosha, vata, pitta, kapha, vitiated, normal, fundamentals]
+  - id: AH.Su.1.7
+    iast: "te vyāpino 'pi hṛnnābhyor adhomadhyordhvasaṃśrayāḥ | vayo'horātribhuktānāṃ te 'ntamadhyādigāḥ kramāt ||"
+    en: "Though pervading the body, the doshas mainly reside below the navel (Vata), between heart and navel (Pitta) and above the heart (Kapha); they dominate the end, middle and beginning of life, day, night and digestion respectively."
+    hi: "दोष सर्वव्यापी होते हुए भी क्रमशः नाभि के नीचे, हृदय-नाभि के बीच और हृदय के ऊपर रहते हैं; आयु, दिन, रात्रि और भोजन के अन्त, मध्य और आदि में प्रबल होते हैं।"
+    tags: [dosha, location, sthana, time, kala, vata, pitta, kapha, age, digestion]
+  - id: AH.Su.1.8
+    iast: "tair bhaved viṣamas tīkṣṇo mandaś cāgniḥ samaiḥ samaḥ | koṣṭhaḥ krūro mṛdur madhyo madhyaḥ syāt taiś ca samaiḥ ||"
+    en: "Due to Vata, Pitta and Kapha, agni becomes irregular (vishama), intense (tikshna) and weak (manda) respectively, and balanced (sama) when they are balanced; similarly the bowel nature is hard, soft or moderate."
+    hi: "वात, पित्त, कफ से अग्नि क्रमशः विषम, तीक्ष्ण और मन्द होती है तथा सम दोषों से सम; इसी प्रकार कोष्ठ क्रूर, मृदु और मध्य होता है।"
+    tags: [agni, vishama, tikshna, manda, sama, koshtha, bowel, digestion, vata, pitta, kapha, acidity, constipation]
+  - id: AH.Su.1.13
+    iast: "rasāsṛṅmāṃsamedo'sthimajjaśukrāṇi dhātavaḥ | sapta dūṣyā malā mūtraśakṛtsvedādayo 'pi ca ||"
+    en: "Rasa, rakta, mamsa, meda, asthi, majja and shukra are the seven dhatus; they and the malas such as urine, faeces and sweat are the dushyas (that get vitiated)."
+    hi: "रस, रक्त, मांस, मेद, अस्थि, मज्जा और शुक्र सात धातु हैं; ये तथा मूत्र, पुरीष, स्वेद आदि मल दूष्य हैं।"
+    tags: [dhatu, seven-dhatus, rasa, rakta, mamsa, meda, asthi, majja, shukra, mala, dushya, tissues]
+  - id: AH.Su.1.14
+    iast: "vṛddhiḥ samānaiḥ sarveṣāṃ viparītair viparyayaḥ ||"
+    en: "All entities increase by similar factors and decrease by opposite factors."
+    hi: "सभी की वृद्धि समान से और ह्रास विपरीत से होता है।"
+    tags: [samanya, vishesha, increase, decrease, principle, treatment]
+  - id: AH.Su.1.20
+    iast: "rogas tu doṣavaiṣamyaṃ doṣasāmyam arogatā ||"
+    en: "Disease is imbalance of the doshas; balance of the doshas is health."
+    hi: "दोषों की विषमता रोग और दोषों की समता आरोग्य है।"
+    tags: [disease, health, dosha, imbalance, balance, definition]
+  - id: AH.Su.1.25
+    iast: "śodhanaṃ śamanaṃ ceti dvidhā tatrauṣadhaṃ smṛtam ||"
+    en: "Treatment is of two kinds: purification (shodhana) and palliation (shamana)."
+    hi: "औषध (चिकित्सा) दो प्रकार की है — शोधन और शमन।"
+    tags: [chikitsa, shodhana, shamana, panchakarma, treatment, purification, palliation]
+  - id: AH.Su.2.1
+    iast: "brāhme muhūrta uttiṣṭhet svastho rakṣārtham āyuṣaḥ ||"
+    en: "A healthy person should wake up during Brahma muhurta (about 1.5 hours before sunrise) to protect life and health."
+    hi: "स्वस्थ व्यक्ति आयु की रक्षा के लिए ब्राह्म मुहूर्त में उठे।"
+    tags: [dinacharya, daily-routine, wake-up, morning, brahma-muhurta, lifestyle, sleep, wellness]
+  - id: AH.Su.3.49
+    iast: "varṣāśītocitāṅgānāṃ sahasaivārkaraśmibhiḥ | taptānāṃ sañcitaṃ vṛṣṭau pittaṃ śaradi kupyati ||"
+    en: "Pitta accumulated during the rains gets aggravated in Sharad (autumn) when bodies used to the cool rainy season are suddenly heated by the sun's rays."
+    hi: "वर्षा की शीतलता के अभ्यस्त अंगों के सहसा सूर्य-किरणों से तपने पर, वर्षा में संचित पित्त शरद में कुपित होता है।"
+    tags: [ritucharya, sharad, autumn, pitta, aggravation, season, prakopa, amlapitta, acidity]
+  - id: AH.Su.3.50
+    iast: "tatrānnapānaṃ madhuraṃ laghu śītaṃ satiktakam | pittapraśamanaṃ sevyaṃ mātrayā suprakāṅkṣitaiḥ ||"
+    en: "In Sharad one should take, in proper quantity and when hungry, food and drink that are sweet, light, cold and slightly bitter, which pacify Pitta."
+    hi: "शरद में मधुर, लघु, शीत, तिक्त युक्त पित्तशामक अन्न-पान, भूख लगने पर मात्रा से सेवन करें।"
+    tags: [ritucharya, sharad, autumn, diet, pitta-shamana, sweet, bitter, cold, light, acidity]
+  - id: MN.25.1
+    iast: "viruddhāhāraceṣṭasya mandāgner niścalasya ca | snigdhaṃ bhuktavato hy annaṃ vyāyāmaṃ kurvatas tathā ||"
+    en: "Amavata arises in one who takes incompatible food and conduct, has weak digestive fire, is sedentary, or exercises right after a fatty meal."
+    hi: "विरुद्ध आहार-चेष्टा वाले, मन्दाग्नि, निश्चल (अव्यायामी) अथवा स्निग्ध भोजन के तुरंत बाद व्यायाम करने वाले को आमवात होता है।"
+    tags: [amavata, nidana, cause, ama, manda-agni, viruddha-ahara, sedentary, rheumatoid, joint-pain, arthritis]
+    text_name: "Madhava Nidana (Laghutrayi)"

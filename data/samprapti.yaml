@@ -1,0 +1,57 @@
+# Cited Samprapti templates (Nidana -> Dosha -> Dushya -> Srotas -> Agni -> Adhishthana -> Vyakti).
+# Each node lists the verse IDs that support it. Unsupported nodes are rendered as "unverified".
+# Clinical content: pending_bams_review by the team's Ayurveda member.
+# Codes: NAMASTE / ICD-11 TM2 codes MUST be filled from the official portals
+# (namstp.ayush.gov.in, icd.who.int) - placeholders are flagged in the UI.
+diseases:
+  amlapitta:
+    name: {en: "Amlapitta (hyperacidity)", hi: "अम्लपित्त", sa: "amlapitta"}
+    triggers: [amlapitta, acidity, heartburn, sour belching, burning]
+    codes: {namaste: "TBD-verify", icd11_tm2: "TBD-verify", icd10_biomedical_ref: "K21 / K30 (reference only)"}
+    nodes:
+      - {step: Nidana, value: "Katu-Amla-Vidahi ahara, viruddha ahara, irregular meals", cites: [Ch.Su.26.85, Ch.Su.5.3]}
+      - {step: Dosha, value: "Pitta (dravatva & amla guna increased), Vata anubandha", cites: [Ch.Su.1.60, AH.Su.1.6]}
+      - {step: Dushya, value: "Rasa dhatu", cites: [AH.Su.1.13]}
+      - {step: Srotas, value: "Annavaha srotas", cites: []}
+      - {step: Agni, value: "Vishama / Tikshna agni (mandagni in chronic)", cites: [AH.Su.1.8, Ch.Ci.15.4]}
+      - {step: Adhishthana, value: "Amashaya", cites: [AH.Su.1.7]}
+      - {step: Vyakti, value: "Amlodgara (sour belching), hrit-kantha daha (burning), avipaka", cites: []}
+    kala_note: {ritu: sharad, text: "Pitta prakopa is natural in Sharad - expect seasonal aggravation.", cites: [AH.Su.3.49]}
+    chikitsa_sutra:
+      - {text: "Nidana parivarjana - avoid the causes (spicy, sour, fermented, incompatible food).", cites: [Ch.Su.26.85]}
+      - {text: "Pitta shamana with drugs of opposite qualities (madhura, tikta, shita).", cites: [Ch.Su.1.60, AH.Su.3.50]}
+      - {text: "Shodhana (mild virechana) or shamana as per bala and agni.", cites: [AH.Su.1.25]}
+    options: [avipattikara_churna, yashtimadhu, shatavari, amalaki, kamadudha_rasa, sutashekhara_rasa]
+  amavata:
+    name: {en: "Amavata (rheumatoid-like arthritis)", hi: "आमवात", sa: "āmavāta"}
+    triggers: [amavata, rheumatoid, joint stiffness, morning stiffness, joint pain]
+    codes: {namaste: "TBD-verify", icd11_tm2: "TBD-verify", icd10_biomedical_ref: "M06 (reference only)"}
+    nodes:
+      - {step: Nidana, value: "Viruddha ahara-cheshta, mandagni, sedentary life, exercise after fatty meal", cites: [MN.25.1]}
+      - {step: Dosha, value: "Vata with Ama (Kapha anubandha)", cites: [Ch.Su.1.59, AH.Su.1.6]}
+      - {step: Dushya, value: "Rasa, Mamsa, Asthi-sandhi", cites: [AH.Su.1.13]}
+      - {step: Srotas, value: "Rasavaha, Asthivaha", cites: []}
+      - {step: Agni, value: "Manda agni -> Ama formation", cites: [AH.Su.1.8, Ch.Ci.15.4]}
+      - {step: Adhishthana, value: "Sandhi (joints), Amashaya", cites: []}
+      - {step: Vyakti, value: "Sandhi shoola, shotha, stambha (stiffness), aruchi", cites: []}
+    chikitsa_sutra:
+      - {text: "Correct agni first (deepana-pachana) before oleation.", cites: [Ch.Ci.15.3]}
+      - {text: "Vata-kapha shamana with opposite qualities.", cites: [Ch.Su.1.59, Ch.Su.1.61]}
+      - {text: "Shodhana followed by shamana as per strength.", cites: [AH.Su.1.25]}
+    options: [shunthi, guggulu, simhanada_guggulu, rasnadi_kashaya, haritaki]
+  vibandha:
+    name: {en: "Vibandha (constipation)", hi: "विबन्ध / कब्ज", sa: "vibandha"}
+    triggers: [constipation, vibandha, hard stool, कब्ज]
+    codes: {namaste: "TBD-verify", icd11_tm2: "TBD-verify", icd10_biomedical_ref: "K59.0 (reference only)"}
+    nodes:
+      - {step: Nidana, value: "Vega dharana (urge suppression), ruksha-laghu ahara, low water, irregular routine", cites: [Ch.Su.7.3]}
+      - {step: Dosha, value: "Vata (Apana vayu)", cites: [Ch.Su.1.59, AH.Su.1.7]}
+      - {step: Dushya, value: "Purisha (mala)", cites: [AH.Su.1.13]}
+      - {step: Srotas, value: "Purishavaha srotas", cites: []}
+      - {step: Agni, value: "Vishama agni", cites: [AH.Su.1.8]}
+      - {step: Adhishthana, value: "Pakvashaya", cites: [AH.Su.1.7]}
+      - {step: Vyakti, value: "Hard, infrequent stools, bloating", cites: []}
+    chikitsa_sutra:
+      - {text: "Do not suppress natural urges; regular routine.", cites: [Ch.Su.7.3, AH.Su.2.1]}
+      - {text: "Vata anulomana with snigdha, ushna measures.", cites: [Ch.Su.1.59]}
+    options: [haritaki]

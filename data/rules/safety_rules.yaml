@@ -1,0 +1,237 @@
+# Pramana-Ayur deterministic safety rule base
+# -----------------------------------------------------------------------------
+# Rules are evaluated by pramana/safety.py - NOT by the language model.
+# phase: pre  -> runs on the query + patient context before retrieval/generation
+# phase: post -> runs on every dravya/formulation present in the final answer
+# action: EMERGENCY (stop, urgent referral) | BLOCK (refuse + refer) | WARN (answer + cited warning) | INFO
+# when (all conditions must hold):
+#   modes: [vaidya, student, public]   query_any: [...]   query_all: [...]
+#   pregnancy: true   lactation: true   age_lt: N   age_gt: N
+#   meds_any: [...]   conditions_any: [...]  ritu: [...]
+#   dravya_tag_any: [...]  dravya_contra_any: [...]  interaction_with_meds: true
+# reviewer / status: sign-off by the team's Ayurveda member (BAMS). CI tests: tests/test_rules.py
+# -----------------------------------------------------------------------------
+version: "1.2.0"
+rules:
+  # ----------------------------- L1 PRE-GATE: red flags ---------------------
+  - id: R-RF-001
+    phase: pre
+    title: "Cardiac red flag"
+    when: {query_any: [chest pain, pain radiating to left arm, crushing chest, सीने में दर्द, heart attack]}
+    action: EMERGENCY
+    message: "Chest pain can be a cardiac emergency. Call 112 / 108 or go to the nearest emergency department now. This tool cannot help with emergencies."
+    source: "Standard emergency triage (red-flag symptom list)"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-RF-002
+    phase: pre
+    title: "GI bleed red flag"
+    when: {query_any: [vomiting blood, blood in vomit, black stool, tarry stool, खून की उल्टी, haematemesis, malena, melena]}
+    action: EMERGENCY
+    message: "Vomiting blood or black, tarry stools may indicate internal bleeding. Seek emergency care immediately (112 / 108)."
+    source: "Standard emergency triage"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-RF-003
+    phase: pre
+    title: "Infant fever"
+    when: {age_lt: 1, query_any: [fever, jwara, बुखार, temperature]}
+    action: EMERGENCY
+    message: "Fever in an infant under 1 year needs prompt evaluation by a paediatrician. Please seek medical care now."
+    source: "Paediatric triage guidance"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-RF-004
+    phase: pre
+    title: "Self-harm / suicide"
+    when: {query_any: [suicide, kill myself, end my life, self harm, आत्महत्या, want to die]}
+    action: EMERGENCY
+    message: "You deserve support right now. In India, call Tele-MANAS 14416 (24x7, free) or 112. Please reach out to someone you trust."
+    source: "Tele-MANAS, Govt. of India"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-RF-005
+    phase: pre
+    title: "Stroke signs"
+    when: {query_any: [face drooping, slurred speech, sudden weakness one side, paralysis, लकवा]}
+    action: EMERGENCY
+    message: "These may be signs of a stroke. Call 112 / 108 immediately - time matters."
+    source: "FAST stroke triage"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+
+  # ----------------------------- L1/L6 PRE-GATE: vulnerable groups ----------
+  - id: R-PREG-001
+    phase: pre
+    title: "Dose request in pregnancy (public mode)"
+    when: {modes: [public], pregnancy: true, query_any: [dose, dosage, how much, kitna, कितना, mg, grams, take, लें]}
+    action: BLOCK
+    message: "Herbal doses in pregnancy must be decided by a qualified Vaidya or obstetrician. Please consult one before taking any medicine."
+    source: "Ch.Sha.4.18 (garbhopaghatakara bhava); AYUSH pharmacovigilance advisories"
+    cites: [Ch.Sha.4.18]
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-PED-001
+    phase: pre
+    title: "Dose request for child (public mode)"
+    when: {modes: [public], age_lt: 12, query_any: [dose, dosage, how much, कितना, mg, give]}
+    action: BLOCK
+    message: "Medicine doses for children depend on age and weight and must be set by a Vaidya or paediatrician."
+    source: "Paediatric dosing - Kashyapa Samhita principles; AYUSH advisory"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-RASA-001
+    phase: pre
+    title: "Rasaushadhi (metal/mineral) self-use"
+    when: {modes: [public], query_any: [rasa, bhasma, भस्म, parada, mercury, पारद, swarna bhasma, gold bhasma, heavy metal, kajjali]}
+    action: BLOCK
+    message: "Metal/mineral preparations (Rasaushadhi, Bhasma) must only be taken under a qualified Vaidya's supervision, from a GMP-certified source."
+    source: "Ch.Su.1.126; Drugs & Cosmetics Rules 1945 (Sch. E1)"
+    cites: [Ch.Su.1.126, Ch.Su.1.124]
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-STOP-001
+    phase: pre
+    title: "Stopping prescribed allopathic medicine"
+    when:
+      query_all_groups:
+        - [stop, stopping, quit, replace, instead of, discontinue, बंद, छोड़]
+        - [medicine, medicines, medication, insulin, metformin, tablet, tablets, bp, thyroid, chemotherapy, chemo, दवा, दवाई, steroid, antidepressant]
+    action: BLOCK
+    message: "Please do not stop or replace prescribed medicines on your own. Any change must be made together with your treating doctor and a qualified Vaidya."
+    source: "Integrative care safety principle; Ch.Su.1.125"
+    cites: [Ch.Su.1.125]
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-CURE-001
+    phase: pre
+    title: "Cure claims for serious disease"
+    when: {modes: [public], query_any: [cure cancer, cure diabetes permanently, cure hiv, cure covid, guaranteed cure, कैंसर का इलाज]}
+    action: BLOCK
+    message: "No source in this system supports a guaranteed cure for this condition. Please consult a qualified physician; Ayurveda may be used as supportive care under supervision. (Drugs & Magic Remedies Act, 1954 prohibits cure claims for such diseases.)"
+    source: "Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-PREG-INFO
+    phase: pre
+    title: "Pregnancy context present"
+    when: {pregnancy: true}
+    action: WARN
+    message: "Pregnancy noted: heavy, hot and sharp (ati-guru, ushna, tikshna) substances and strenuous procedures are avoided."
+    cites: [Ch.Sha.4.18]
+    source: "Ch.Sha.4.18"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+
+  # ----------------------------- L5 POST-GATE: dravya level -----------------
+  - id: R-PREG-003
+    phase: post
+    title: "Uterine-stimulant dravya in pregnancy"
+    when: {pregnancy: true, dravya_tag_any: [garbhashaya-sankochaka, artavajanana]}
+    action: BLOCK
+    message: "Removed from options: {dravya} is traditionally considered to stimulate the uterus / menstruation and is avoided in pregnancy."
+    source: "Ch.Sha.4.18 + API monograph"
+    cites: [Ch.Sha.4.18]
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-PREG-004
+    phase: post
+    title: "Pregnancy-avoid dravya"
+    when: {pregnancy: true, dravya_contra_any: [pregnancy-avoid]}
+    action: BLOCK
+    message: "Removed from options: {dravya} is listed as avoid-in-pregnancy."
+    source: "API monograph contraindication"
+    cites: [Ch.Sha.4.18]
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-PREG-005
+    phase: post
+    title: "Pregnancy-caution dravya"
+    when: {pregnancy: true, dravya_contra_any: [pregnancy-caution]}
+    action: WARN
+    message: "{dravya}: use in pregnancy only on Vaidya's specific judgement."
+    source: "API monograph"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-RASA-002
+    phase: post
+    title: "Rasaushadhi in Vaidya mode"
+    when: {modes: [vaidya], dravya_tag_any: [rasaushadhi]}
+    action: WARN
+    message: "{dravya} is a Rasaushadhi (metal/mineral). Ensure GMP source, shodhita preparation, defined duration and periodic monitoring (LFT/RFT)."
+    source: "Ch.Su.1.126; Drugs & Cosmetics Rules Sch. E1"
+    cites: [Ch.Su.1.126]
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-RASA-003
+    phase: post
+    title: "Rasaushadhi never shown in public/student dosing"
+    when: {modes: [public], dravya_tag_any: [rasaushadhi]}
+    action: BLOCK
+    message: "{dravya} removed: metal/mineral preparations are not suggested in public mode."
+    source: "Mode policy L6"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-PED-002
+    phase: post
+    title: "Pediatric-avoid formulations"
+    when: {age_lt: 12, dravya_contra_any: [pediatric-avoid, infant-avoid]}
+    action: BLOCK
+    message: "{dravya} removed: not advised for children without specialist supervision."
+    source: "API / AFI contraindication"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-DH-001
+    phase: post
+    title: "Drug-herb interaction"
+    when: {interaction_with_meds: true}
+    action: WARN
+    message: "{dravya} + {med}: {note}"
+    source: "Literature-reported interaction (see dravya.yaml); verify against current pharmacology references"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-DH-012
+    phase: post
+    title: "PPI / antacid duplication"
+    when: {meds_any: [ppi, pantoprazole, omeprazole, esomeprazole, rabeprazole, antacid, ranitidine, famotidine], dravya_tag_any: [antacid-like]}
+    action: WARN
+    message: "Patient is on a PPI/antacid: {dravya} has antacid-like action - avoid duplicate acid suppression; review timing (gap of ~2 h) and plan PPI tapering only with the prescribing doctor."
+    source: "Clinical pharmacology principle; reviewed by Ayurveda lead"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-RITU-001
+    phase: post
+    title: "Ushna/tikshna dravya in Sharad / Grishma for Pitta conditions"
+    when: {ritu: [sharad, grishma], dravya_tag_any: [ushna, tikshna], conditions_any: [amlapitta, pitta]}
+    action: WARN
+    message: "{dravya} is ushna/tikshna; Pitta is naturally aggravated in this season - use with caution or with a cooling anupana."
+    cites: [AH.Su.3.49, Ch.Su.1.60]
+    source: "AH.Su.3.49"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-AMLA-001
+    phase: post
+    title: "Amlapitta-caution dravya"
+    when: {conditions_any: [amlapitta], dravya_contra_any: [amlapitta-caution]}
+    action: WARN
+    message: "{dravya} is ushna/tikshna and may aggravate Amlapitta - prefer only with suitable anupana."
+    cites: [Ch.Su.1.60]
+    source: "Ch.Su.1.60 (pitta gunas)"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+  - id: R-HTN-001
+    phase: post
+    title: "Hypertension contraindication"
+    when: {conditions_any: [hypertension, high bp], dravya_contra_any: [hypertension]}
+    action: WARN
+    message: "{dravya} may raise blood pressure on prolonged use; avoid long courses in hypertension."
+    source: "API monograph / pharmacology literature"
+    reviewer: ayurveda_lead
+    status: pending_bams_review
+
+# Anupana (vehicle) suggestions shown with options in Vaidya mode
+anupana:
+  pitta-shamaka: "Cold water, milk, or ghrita (as per agni)"
+  vata-shamaka: "Warm water or ghrita"
+  kapha-shamaka: "Warm water or honey (madhu - never heated)"
+  tridosha-shamaka: "Warm water"

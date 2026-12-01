@@ -1,0 +1,7 @@
+Pramana-Ayur
+Copyright 2026 Team TM-119BC428181 (Techfest IIT Bombay, AyushTech Innovate)
+
+This product uses AyurParam (bharatgenai/AyurParam), (c) BharatGen, licensed under Apache-2.0.
+Quantized GGUF build used for CPU inference: A-Aryam/AyurParam-GGUF (community conversion of AyurParam).
+Verse texts in data/verses.yaml are public-domain classical Sanskrit (Charaka Samhita, Sushruta Samhita,
+Ashtanga Hridaya, Madhava Nidana); English/Hindi renderings are the team's own paraphrases.

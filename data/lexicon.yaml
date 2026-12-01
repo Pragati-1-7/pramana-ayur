@@ -1,0 +1,58 @@
+# Vocabulary bridge (gap G4): colloquial English / Hindi / Sanskrit -> canonical tags.
+# Keys are canonical tags used in verses.yaml; values are surface forms (lower-case).
+synonyms:
+  amlapitta: [acidity, hyperacidity, heartburn, acid reflux, gerd, sour belching, sour burps, अम्लता, एसिडिटी, खट्टी डकार, अम्लपित्त, सीने में जलन, gastritis]
+  amavata: [rheumatoid, rheumatoid arthritis, ra, joint stiffness, आमवात, गठिया, जोड़ों में दर्द, morning stiffness]
+  agni: [digestion, digestive fire, metabolism, appetite, अग्नि, पाचन, भूख, जठराग्नि, indigestion, अपच]
+  ama: [toxins, undigested, coated tongue, आम, heaviness after food]
+  vata: [vata, vaata, वात, वायु, gas, bloating, गैस]
+  pitta: [pitta, पित्त, heat, burning, जलन]
+  kapha: [kapha, kaph, कफ, mucus, phlegm, बलगम]
+  dosha: [dosha, doshas, दोष, humour, humours, tridosha, त्रिदोष]
+  dhatu: [dhatu, dhatus, tissues, tissue, धातु]
+  dinacharya: [daily routine, morning routine, दिनचर्या, wake up, waking, routine, habits]
+  ritucharya: [seasonal regimen, season, seasonal, ऋतुचर्या, ऋतु, weather]
+  sharad: [autumn, sharad, शरद, october, september]
+  pregnancy: [pregnant, pregnancy, गर्भवती, गर्भ, garbhini, expecting, trimester]
+  svastha: [healthy, health, स्वस्थ, स्वास्थ्य, wellness, fit, well-being, wellbeing]
+  disease: [disease, illness, रोग, बीमारी, sick, vyadhi]
+  samprapti: [pathogenesis, samprapti, सम्प्राप्ति, disease process, stages of disease]
+  shatkriyakala: [six stages, shatkriyakala, kriyakala, षट्क्रियाकाल]
+  viruddha-ahara: [incompatible food, food combination, milk and fish, विरुद्ध आहार, wrong combination]
+  safety: [safe, safety, side effect, side effects, harmful, सुरक्षित, दुष्प्रभाव]
+  nidra: [sleep, insomnia, नींद, अनिद्रा, sleepless]
+  constipation: [constipation, कब्ज, hard stool, vibandha]
+  chikitsa: [treatment, therapy, चिकित्सा, इलाज, cure, management]
+  shodhana: [panchakarma, detox, purification, शोधन, पंचकर्म, vamana, virechana, basti]
+  shamana: [palliative, pacifying, शमन]
+  trisutra: [three pillars, trisutra, त्रिसूत्र]
+  definition: [what is, define, definition, meaning, क्या है, परिभाषा]
+  ojas: [ojas, ओज, immunity, vitality, प्रतिरक्षा]
+  vega: [urges, natural urges, suppressing, holding urine, वेग]
+  guna: [qualities, properties, characteristics, attributes, गुण, लक्षण]
+  mind: [mind, mental, मन, stress, anxiety, तनाव]
+
+# Lakshana (symptom) -> dosha signal, used by the intake agent for a *hypothesis only*.
+lakshana_dosha:
+  burning: pitta
+  acidity: pitta
+  sour belching: pitta
+  heartburn: pitta
+  fever: pitta
+  anger: pitta
+  loose stools: pitta
+  constipation: vata
+  bloating: vata
+  gas: vata
+  joint pain: vata
+  dry skin: vata
+  insomnia: vata
+  anxiety: vata
+  stiffness: kapha
+  heaviness: kapha
+  cough: kapha
+  mucus: kapha
+  lethargy: kapha
+  weight gain: kapha
+  swelling: kapha
+  coated tongue: kapha

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+logs/
+.env
+data/corpus/raw/
+*.gguf
+.pytest_cache/
+.ruff_cache/

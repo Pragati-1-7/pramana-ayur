@@ -1,0 +1,16 @@
+# One command: docker compose up  -> UI on http://localhost:8000 with AyurParam via Ollama
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes: [ollama:/root/.ollama]
+    entrypoint: ["/bin/sh", "-c", "ollama serve & sleep 4 && ollama pull hf.co/A-Aryam/AyurParam-GGUF:Q4_K_M && wait"]
+  app:
+    build: {context: ., args: {WARM: "0"}}
+    environment:
+      - PORT=8000
+      - PRAMANA_LLM=ollama
+      - OLLAMA_HOST=http://ollama:11434
+    ports: ["8000:8000"]
+    depends_on: [ollama]
+volumes:
+  ollama: {}

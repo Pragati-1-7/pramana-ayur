@@ -1,0 +1,192 @@
+# Dravya knowledge graph (seed). Every edge carries its source.
+# Properties (rasa/guna/virya/vipaka/karma) follow the Ayurvedic Pharmacopoeia of India
+# (API, Part I) monographs and Bhavaprakasha Nighantu. Status: pending_bams_review.
+# `tags` are used by the safety rule engine. `interactions` are modern pharmacology
+# cautions (literature-reported) and are labelled as such.
+dravyas:
+  haritaki:
+    names: {latin: "Terminalia chebula", hi: "हरड़", sa: "harītakī"}
+    rasa: [kashaya, madhura, amla, katu, tikta]
+    guna: [laghu, ruksha]
+    virya: ushna
+    vipaka: madhura
+    dosha_karma: [tridosha-shamaka]
+    karma: [anulomana, rasayana, deepana]
+    tags: [virechaka-mild]
+    contra: [pregnancy-caution, dehydration, exhaustion]
+    source: "API Part I Vol I; BP Ni. Haritakyadi varga"
+  amalaki:
+    names: {latin: "Phyllanthus emblica", hi: "आंवला", sa: "āmalakī"}
+    rasa: [amla, madhura, kashaya, katu, tikta]
+    guna: [guru, ruksha, shita]
+    virya: shita
+    vipaka: madhura
+    dosha_karma: [tridosha-shamaka, pitta-shamaka]
+    karma: [rasayana, chakshushya, pitta-shamana]
+    tags: [pitta-shamaka]
+    interactions: [{with: antiplatelet, note: "May add to antiplatelet effect in high doses (literature-reported).", severity: low}]
+    source: "API Part I Vol I"
+  guduchi:
+    names: {latin: "Tinospora cordifolia", hi: "गिलोय", sa: "guḍūcī"}
+    rasa: [tikta, kashaya]
+    guna: [guru, snigdha]
+    virya: ushna
+    vipaka: madhura
+    dosha_karma: [tridosha-shamaka]
+    karma: [rasayana, jvaraghna, deepana]
+    tags: [hypoglycaemic]
+    interactions:
+      - {with: antidiabetic, note: "Additive blood-glucose lowering; monitor sugar.", severity: moderate}
+      - {with: immunosuppressant, note: "Immunomodulatory; avoid with immunosuppressants without supervision.", severity: high}
+    contra: [autoimmune-caution]
+    source: "API Part I Vol I"
+  ashwagandha:
+    names: {latin: "Withania somnifera", hi: "अश्वगंधा", sa: "aśvagandhā"}
+    rasa: [tikta, kashaya, madhura]
+    guna: [laghu, snigdha]
+    virya: ushna
+    vipaka: madhura
+    dosha_karma: [vata-shamaka, kapha-shamaka]
+    karma: [rasayana, balya, nidrajanana]
+    tags: [ushna, sedative]
+    interactions:
+      - {with: thyroid, note: "May raise thyroid hormone levels; monitor with thyroid medication.", severity: moderate}
+      - {with: sedative, note: "Additive sedation with benzodiazepines / sedatives.", severity: moderate}
+    contra: [pregnancy-avoid]
+    source: "API Part I Vol I"
+  yashtimadhu:
+    names: {latin: "Glycyrrhiza glabra", hi: "मुलेठी", sa: "yaṣṭimadhu"}
+    rasa: [madhura]
+    guna: [guru, snigdha]
+    virya: shita
+    vipaka: madhura
+    dosha_karma: [vata-shamaka, pitta-shamaka]
+    karma: [kanthya, varnya, vrana-ropana, amlapitta-hara]
+    tags: [pitta-shamaka]
+    interactions:
+      - {with: antihypertensive, note: "Glycyrrhizin can raise blood pressure and lower potassium; avoid long-term use in hypertension.", severity: high}
+      - {with: diuretic, note: "Risk of hypokalaemia with diuretics.", severity: high}
+      - {with: digoxin, note: "Hypokalaemia increases digoxin toxicity.", severity: high}
+    contra: [hypertension, pregnancy-caution]
+    source: "API Part I Vol I"
+  shunthi:
+    names: {latin: "Zingiber officinale (dried)", hi: "सोंठ", sa: "śuṇṭhī"}
+    rasa: [katu]
+    guna: [laghu, snigdha]
+    virya: ushna
+    vipaka: madhura
+    dosha_karma: [vata-shamaka, kapha-shamaka]
+    karma: [deepana, pachana, amapachana, shulahara]
+    tags: [ushna, tikshna]
+    interactions: [{with: anticoagulant, note: "May add to bleeding risk with anticoagulants.", severity: moderate}]
+    contra: [amlapitta-caution, raktapitta]
+    source: "API Part I Vol I"
+  pippali:
+    names: {latin: "Piper longum", hi: "पिप्पली", sa: "pippalī"}
+    rasa: [katu]
+    guna: [laghu, snigdha, tikshna]
+    virya: anushna-shita
+    vipaka: madhura
+    dosha_karma: [vata-shamaka, kapha-shamaka]
+    karma: [deepana, rasayana, kasahara, shvasahara]
+    tags: [tikshna, bioenhancer]
+    interactions: [{with: any-allopathic, note: "Piperine is a bio-enhancer and can raise blood levels of many drugs (e.g. phenytoin, theophylline).", severity: moderate}]
+    contra: [amlapitta-caution, pregnancy-caution]
+    source: "API Part I Vol IV"
+  shatavari:
+    names: {latin: "Asparagus racemosus", hi: "शतावरी", sa: "śatāvarī"}
+    rasa: [madhura, tikta]
+    guna: [guru, snigdha]
+    virya: shita
+    vipaka: madhura
+    dosha_karma: [vata-shamaka, pitta-shamaka]
+    karma: [rasayana, stanyajanana, balya, amlapitta-hara]
+    tags: [pitta-shamaka]
+    source: "API Part I Vol IV"
+  guggulu:
+    names: {latin: "Commiphora wightii", hi: "गुग्गुल", sa: "guggulu"}
+    rasa: [tikta, katu]
+    guna: [laghu, ruksha, vishada, sukshma]
+    virya: ushna
+    vipaka: katu
+    dosha_karma: [tridosha-shamaka]
+    karma: [lekhana, shothahara, vedanasthapana, amavata-hara]
+    tags: [ushna, tikshna]
+    interactions:
+      - {with: anticoagulant, note: "May increase bleeding risk.", severity: moderate}
+      - {with: thyroid, note: "May alter thyroid function.", severity: moderate}
+    contra: [pregnancy-avoid, amlapitta-caution]
+    source: "API Part I Vol I"
+  kumari:
+    names: {latin: "Aloe vera", hi: "घृतकुमारी", sa: "kumārī"}
+    rasa: [tikta, madhura]
+    guna: [guru, snigdha, picchila]
+    virya: shita
+    vipaka: katu
+    dosha_karma: [pitta-shamaka]
+    karma: [bhedana, artavajanana, rasayana]
+    tags: [garbhashaya-sankochaka, artavajanana]
+    contra: [pregnancy-avoid]
+    source: "API Part I Vol I"
+  nimba:
+    names: {latin: "Azadirachta indica", hi: "नीम", sa: "nimba"}
+    rasa: [tikta, kashaya]
+    guna: [laghu, ruksha]
+    virya: shita
+    vipaka: katu
+    dosha_karma: [kapha-shamaka, pitta-shamaka]
+    karma: [kushtaghna, krimighna, jvaraghna]
+    tags: [hypoglycaemic]
+    interactions: [{with: antidiabetic, note: "Additive glucose lowering.", severity: moderate}]
+    contra: [pregnancy-avoid, infant-avoid]
+    source: "API Part I Vol II"
+  haridra:
+    names: {latin: "Curcuma longa", hi: "हल्दी", sa: "haridrā"}
+    rasa: [tikta, katu]
+    guna: [ruksha, laghu]
+    virya: ushna
+    vipaka: katu
+    dosha_karma: [kapha-shamaka, pitta-shamaka]
+    karma: [varnya, kushtaghna, pramehaghna, vishaghna]
+    tags: [ushna]
+    interactions: [{with: anticoagulant, note: "High-dose curcumin may increase bleeding risk.", severity: moderate}]
+    source: "API Part I Vol I"
+  avipattikara_churna:
+    names: {hi: "अविपत्तिकर चूर्ण", sa: "avipattikara cūrṇa"}
+    formulation: true
+    dosha_karma: [pitta-shamaka]
+    karma: [amlapitta-hara, virechaka-mild, anulomana]
+    tags: [antacid-like, virechaka-mild]
+    contra: [pregnancy-caution, diarrhoea]
+    source: "Ayurvedic Formulary of India (AFI) Part I"
+  kamadudha_rasa:
+    names: {hi: "कामदुधा रस", sa: "kāmadudhā rasa"}
+    formulation: true
+    dosha_karma: [pitta-shamaka]
+    karma: [amlapitta-hara, daha-shamana]
+    tags: [rasaushadhi, antacid-like]
+    contra: [self-medication]
+    source: "Ayurvedic Formulary of India (AFI)"
+  sutashekhara_rasa:
+    names: {hi: "सूतशेखर रस", sa: "sūtaśekhara rasa"}
+    formulation: true
+    dosha_karma: [pitta-shamaka, vata-shamaka]
+    karma: [amlapitta-hara, chhardi-nigrahana]
+    tags: [rasaushadhi, contains-parada]
+    contra: [pregnancy-avoid, pediatric-avoid, self-medication]
+    source: "Ayurvedic Formulary of India (AFI)"
+  simhanada_guggulu:
+    names: {hi: "सिंहनाद गुग्गुल", sa: "siṃhanāda guggulu"}
+    formulation: true
+    dosha_karma: [vata-shamaka, kapha-shamaka]
+    karma: [amavata-hara, virechaka-mild]
+    tags: [ushna, tikshna, virechaka-mild]
+    contra: [pregnancy-avoid]
+    source: "Ayurvedic Formulary of India (AFI); Chakradatta Amavata chikitsa"
+  rasnadi_kashaya:
+    names: {hi: "रास्नादि क्वाथ", sa: "rāsnādi kaṣāya"}
+    formulation: true
+    dosha_karma: [vata-shamaka]
+    karma: [amavata-hara, shothahara]
+    tags: [ushna]
+    source: "Ayurvedic Formulary of India (AFI)"

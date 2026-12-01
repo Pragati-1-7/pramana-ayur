@@ -1,0 +1,7 @@
+# Optional: run AyurParam through HF Transformers (GPU recommended) + dense retrieval + NLI verifier
+-r requirements.txt
+torch>=2.2
+transformers>=4.44
+accelerate>=0.30
+huggingface_hub>=0.23
+sentence-transformers>=2.7   # PRAMANA_DENSE=1 (BGE-M3)
