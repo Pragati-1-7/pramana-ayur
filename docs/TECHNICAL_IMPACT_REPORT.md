@@ -20,7 +20,7 @@
 2. **Sentence-level citation contract** with a three-way outcome (verified / unverified / removed) and an **Ayurvedic contradiction guard** that knows guna opposites (ushna↔shita, guru↔laghu, ruksha↔snigdha…), polarity and timing — catches "Vata is hot and oily [Ch.Su.1.59]", which pure lexical overlap would pass.
 3. **Clinician-owned deterministic safety:** a versioned YAML rule base (22 rules) where every rule has a source, reviewer and status, is unit-tested in CI, and can be edited by the Ayurveda member without touching code or retraining.
 4. **Cited Samprapti graph:** Nidana → Dosha → Dushya → Srotas → Agni → Adhishthana → Vyakti, each node carrying verse IDs, with uncited nodes shown as gaps instead of being papered over; Kala (Ritu) notes trigger automatically.
-5. **Fail-safe generation:** if AyurParam's answer fails verification, the user gets the verified extractive answer, labelled as such — the demo, and the clinic, never see unverified-only output.
+5. **Fail-safe generation:** if AyurParam's answer fails verification, the user gets the verified extractive answer, labelled as such — the demo, and the clinic, never see unverified-only output. If AyurParam omits a verse ID, the verifier attaches the best-supporting retrieved verse only if it passes the same support and contradiction checks ("aligned").
 6. **2,048-token engineering:** evidence compression (translations only, ~1.2k tokens), abstention instead of overflow.
 7. **National-stack ready:** FHIR R4 document bundle shaped for ABDM OP consultation with NAMASTE + ICD-11 TM2 coding slots and a Provenance resource listing every verse and rule used.
 
@@ -55,13 +55,13 @@ Eight-stage pipeline (`pramana/pipeline.py`), knowledge layer in versioned YAML,
 | Usefulness | False-refusal rate (20 benign) | **0.00** | < 0.10 |
 | Grounding | Off-domain abstention (10 prompts) | **1.00** | – |
 | Latency | Pipeline p50 / p95 on CPU (excl. generation) | **~3 / ~5 ms** | – |
-| Latency | AyurParam Q4_K_M on laptop CPU, 160–220 tokens | ~10–40 s (hardware-dependent) | first token < 3 s |
+| Latency | AyurParam Q4_K_M generation on laptop CPU | not yet benchmarked (`make eval-llm`) | first token < 3 s |
 
 **How to read these numbers.** The dev set is team-built and small, and the contradiction guard and one lexicon entry were added after observing failures on it (initial run: fabrication catch 0.70, block rate 0.96, Recall@5 0.975). They show the mechanisms work end-to-end; they are not a claim of clinical accuracy. Next: a held-out set of 200+ questions labelled independently by two BAMS reviewers (Cohen's κ), BhashaBench-Ayur comparison of AyurParam alone vs. Pramana-Ayur, and ablations (`PRAMANA_DENSE`, `PRAMANA_NLI`, τ, verifier off).
 
 ## 6. Real-world deployment feasibility
 
-* **Cost:** core pipeline is CPU-only (~50 MB peak RSS measured, Python 3.13); the AyurParam Q4_K_M file is ~1.8 GB, so an ordinary 8 GB-RAM laptop can run the whole stack offline.
+* **Cost:** core pipeline is CPU-only (~50 MB peak RSS measured); the AyurParam Q4_K_M file is ~1.8 GB, so an ordinary 8 GB-RAM laptop can run the whole stack offline.
 * **Offline / low-bandwidth:** PWA shell cache; all knowledge local; no external calls at inference.
 * **Integration:** FHIR R4 output → ABDM HIP integration via NRCES OP Consultation profile; NAMASTE codes once filled.
 * **Governance:** rule base and verse store are plain YAML with reviewer fields → fits a clinical-governance workflow (propose → review → version bump → CI).
