@@ -15,6 +15,7 @@ short_description: Source-grounded, safety-first Ayurveda co-pilot on AyurParam
 Every claim is backed by a classical verse. Every safety decision is backed by a reviewed rule.
 
 > Techfest 2026-27 · AyushTech Innovate: National Open Ayurveda AI Challenge · Team **TM-119BC428181** · Competition ID **AYT-1955C356A7D7**
+> **Live demo:** https://pramana-ayur.onrender.com (free tier, first load may take ~50 s; runs the full verified pipeline in extractive mode — AyurParam generation runs locally via Ollama, see Quick start)
 > Track: Clinical & Practitioner Intelligence (with Academic Retrieval and Public Wellness modes) · License: Apache-2.0
 
 AyurParam-2.9B is the strongest open Ayurveda model in its size class, but it scores ~40% on BhashaBench-Ayur and has a 2,048-token window. Used alone, it cannot be trusted in a clinic. Pramana-Ayur wraps it so that **the model writes explanations but never decides what is true or what is safe.**
