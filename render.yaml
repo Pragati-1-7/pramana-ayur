@@ -1,0 +1,16 @@
+# One-click free hosting on Render (https://render.com): New + -> Blueprint -> select this repo.
+# Free tier (512 MB RAM) runs the full deterministic pipeline; AyurParam generation runs on a
+# laptop/GPU box via Ollama and can be connected with PRAMANA_LLM=remote + PRAMANA_REMOTE_URL.
+services:
+  - type: web
+    name: pramana-ayur
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m pramana --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: PRAMANA_LLM
+        value: auto
